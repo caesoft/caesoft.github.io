@@ -20,6 +20,7 @@
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun",
     "photo": "node scripts/add-photo.ts",
+    "notify": "node scripts/notify-search.ts",
     "links": "lychee --config lychee.toml \"dist/**/*.html\""
   },
   "dependencies": {
