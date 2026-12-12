@@ -20,4 +20,4 @@ The main action is to talk to the student union on Instagram.
 - Academic facts show the source and the page.
 - A decision about enrollment, grades or hours may depend on what is written here. When in doubt, send the reader to the course coordination.
 - The site belongs to students. Do not write as if speaking for the university.
-- News written from another publication names it in the `source` field.
+- News written from another publication names it in the `source` field, and a photo from someone else has a `credit`.

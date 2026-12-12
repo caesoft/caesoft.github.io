@@ -25,7 +25,7 @@ Colors are flat. There are no gradients, shadows or background patterns. Indigo 
 
 - **One square corner.** In the logo, the box around "CAE" has a square top left corner and the others are round. Blocks, buttons and photos repeat it.
 - **The brace groups.** The `Brace` component links a list to what it adds up to, such as the subjects of a semester and their total. It is not decoration.
-- **Icons** come from [Lucide](https://lucide.dev/icons). Content files pick one by name, from the list in `src/lib/catalog.ts`.
+- **Icons** come from [Lucide](https://lucide.dev/icons). Content files pick one by name, from the list in `src/lib/catalog.ts`. The header of a page without a map or a photo has a large one.
 
 ## Logo
 

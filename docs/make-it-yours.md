@@ -12,7 +12,7 @@ In **Settings > Pages**, choose **GitHub Actions** as the source.
 
 | What | Where |
 |---|---|
-| Address of the site, language, time zone, names, contacts and social networks | `src/data/site.yaml` |
+| Address of the site, time zone, names, contacts and social networks | `src/data/site.yaml` |
 | Duration, hours and grading rules | `src/data/course.yaml` |
 | Subjects of each semester | `src/data/curriculum.yaml` |
 | Links for students | `src/data/resources.yaml` |
@@ -29,13 +29,15 @@ Each campus has a `position` with longitude and latitude, in this order, and the
 
 ## 4. Translate
 
-1. Copy `src/i18n/pt-BR.json` with the code of your language, such as `es.json`.
-2. Translate the values and keep the keys and the `{placeholders}`.
-3. Point `src/i18n/index.ts` to the new file.
-4. Set `locale` in `src/data/site.yaml`. Dates and numbers follow it.
-5. Translate the Markdown in `src/content/`.
+Interface texts are in `src/i18n/pt.json` and `src/i18n/en.json`. Short texts in YAML have a `pt` and an `en` version, and longer ones are in `pt.md` and `en.md`. Search them for the name of the university and the city.
 
-Addresses come from `src/lib/routes.ts` and from the file names in `src/pages/`. Change both together.
+To replace Portuguese with your language:
+
+1. Rename `pt.json`, each `pt.md` and each `pt:` with the code of your language, such as `es`.
+2. Change the code in `src/i18n/locales.ts`, `src/i18n/index.ts`, `src/i18n/routes.ts`, `src/lib/localized.ts`, `src/content.config.ts` and `astro.config.ts`. `npm run check` points to the places that are left.
+3. Translate the addresses in `src/i18n/routes.ts` and rename the files in `src/pages/` to match.
+
+Dates and numbers follow the language. `npm test` fails when a text exists in only one of them.
 
 ## 5. Change the look
 
@@ -45,6 +47,8 @@ Remove the files listed in [NOTICE.md](../NOTICE.md): logos and photos are not c
 
 ## 6. Before publishing
 
+- Create your own `indexNowKey` in `src/data/site.yaml`, with `openssl rand -hex 16`.
+- Change the redirects in `astro.config.ts` and `src/lib/hash-links.ts`, or remove them.
 - Update `README.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md` and `.github/CODEOWNERS` with your names and contacts.
 - Run the checks listed in [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Keep the MIT notice of the original code. A link back is welcome.

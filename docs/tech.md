@@ -20,17 +20,19 @@
 | `npm run lint` | Checks formatting and common mistakes |
 | `npm run format` | Fixes the formatting |
 | `npm run check` | Checks types and content |
-| `npm test` | Checks curriculum totals, exam grades, dates, map and photos |
+| `npm test` | Checks curriculum totals, exam grades, dates, translations, map and photos |
 | `npm run test:site` | Checks links, titles, addresses and structured data in `dist/` |
 | `npm run test:e2e` | Opens every page on a computer and a phone and looks for accessibility problems |
 | `npm run lighthouse` | Measures five pages, three times each |
 | `npm run links` | Visits links to other sites. Needs lychee installed |
 | `npm run photo` | Prepares a photo for the site |
+| `npm run notify` | Sends the published pages to the search engines that support IndexNow. The deploy runs it |
 
 `test:site`, `test:e2e`, `lighthouse` and `links` read `dist/`, so run `npm run build` first.
 
 ## Decisions
 
+- **The language is part of the address.** Portuguese at the root, English under `/en`. The table of addresses is `src/i18n/routes.ts`.
 - **Little JavaScript.** Only the Google map and the hash links use it. Check whether HTML solves the problem before installing an interface library.
 - **Content has a schema** in `src/content.config.ts` and `src/lib/data.ts`. A wrong field stops the build and the message names the file.
 - **The campus map is drawn at build time** from GeoJSON, in `src/lib/region.ts`. It needs no map service.

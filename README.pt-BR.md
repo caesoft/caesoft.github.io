@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
-Site do Centro Acadêmico de Engenharia de Software da Universidade do Estado do Pará: [caesoft.github.io](https://caesoft.github.io). Atende estudantes de Ananindeua, Castanhal, Parauapebas e Redenção.
+Site do Centro Acadêmico de Engenharia de Software da Universidade do Estado do Pará: [caesoft.github.io](https://caesoft.github.io). Atende estudantes de Ananindeua, Castanhal, Parauapebas e Redenção, em português e em [inglês](https://caesoft.github.io/en).
 
 <p align="center">
   <img src="docs/images/home-desktop.webp" alt="Página inicial no computador, com o mapa dos campi" width="66%">
