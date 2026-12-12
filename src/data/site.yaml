@@ -1,0 +1,36 @@
+# Facts shared by many pages. Edit them here and the whole site follows.
+url: https://caesoft.github.io
+locale: pt-BR
+timeZone: America/Belem
+
+name: CAESoft
+fullName: Centro Acadêmico de Engenharia de Software da UEPA
+definition: Centro acadêmico que representa os estudantes de Engenharia de Software da Universidade do Estado do Pará em Ananindeua, Castanhal, Parauapebas e Redenção.
+boardTerm: Gestão 2026
+
+university:
+  name: Universidade do Estado do Pará
+  shortName: UEPA
+  url: https://www.uepa.br
+
+email: caesoft@aluno.uepa.br
+phone: { link: "+5591983638964", label: (91) 98363-8964 }
+address:
+  street: Avenida Independência, S/N
+  city: Ananindeua
+  state: PA
+  postalCode: 67125-118
+  country: BR
+
+links:
+  instagram: https://www.instagram.com/caesoft.uepa
+  linkedin: https://www.linkedin.com/in/caesoft-uepa/
+  github: https://github.com/caesoft
+
+credits:
+  - { name: Jorge Hermes, url: https://www.jhermesn.dev }
+  - { name: Marcello Santos, url: https://github.com/marcellosant }
+  - { name: Valdemiro Facundo, url: https://github.com/valdemirofacundo }
+
+# Token from Google Search Console ("HTML tag" option).
+googleSiteVerification: ""

@@ -1,0 +1,15 @@
+---
+import { fill, texts } from '../i18n/index.ts';
+import { course } from '../lib/data.ts';
+
+interface Props {
+  pages: string;
+  scope?: string;
+}
+
+const { pages, scope = fill(texts.source.scope, { year: course.appliesFrom }) } = Astro.props;
+---
+
+<p class="mt-6 text-sm text-soft">
+  {texts.source.label} <a href={course.source.url} class="link">{course.source.name}</a>, {pages}. {scope}
+</p>

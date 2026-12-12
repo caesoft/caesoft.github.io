@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@import "@fontsource-variable/sora/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@theme {
+  --color-*: initial;
+  --color-night: #0c091f;
+  --color-panel: #171232;
+  --color-line: #352d5c;
+  --color-indigo: #593eff;
+  --color-lilac: #b0a5ff;
+  --color-green: #0def7c;
+  --color-ice: #ecf2f9;
+  --color-soft: #bdb9d6;
+  --color-coral: #ff7a8a;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Sora Variable", system-ui, sans-serif;
+
+  /* The box around "CAE" in the logo has one square corner. Panels and buttons repeat it. */
+  --radius-tag: 0 0.75rem 0.75rem 0.75rem;
+  --radius-panel: 0 1.5rem 1.5rem 1.5rem;
+
+  --text-hero: clamp(3rem, 1.5rem + 6.4vw, 6.5rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.05em;
+  --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.04em;
+  --text-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+  --text-title--line-height: 1.18;
+  --text-title--letter-spacing: -0.025em;
+  --text-heading: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.015em;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 6rem;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-night);
+    color: var(--color-ice);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-green);
+    color: var(--color-night);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .section {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .panel {
+    border-radius: var(--radius-panel);
+    background: var(--color-panel);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-tag);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: border-color 120ms;
+  }
+
+  .button:hover {
+    border-color: var(--color-ice);
+  }
+
+  .button-main {
+    border-color: var(--color-green);
+    background: var(--color-green);
+    color: var(--color-night);
+  }
+
+  .button-main:hover {
+    border-color: var(--color-ice);
+    background: var(--color-ice);
+  }
+
+  .pin {
+    position: absolute;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 3px solid var(--color-ice);
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+
+  .pin-active {
+    background: var(--color-green);
+  }
+
+  .pin-quiet {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 0;
+    background: var(--color-lilac);
+  }
+
+  /* Makes the pin easy to tap without changing how it looks. */
+  a.pin::before {
+    position: absolute;
+    inset: -1rem;
+    content: "";
+  }
+
+  .pin-label {
+    position: absolute;
+    top: 50%;
+    width: max-content;
+    translate: 0 -50%;
+  }
+
+  .pin-right .pin-label {
+    left: calc(100% + 0.625rem);
+  }
+
+  .pin-left .pin-label {
+    right: calc(100% + 0.625rem);
+    text-align: right;
+  }
+
+  .link {
+    color: var(--color-lilac);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    overflow-wrap: anywhere;
+  }
+
+  .link:hover {
+    color: var(--color-green);
+  }
+
+  .brace {
+    --w: 0.4375rem;
+    --r: 1.125rem;
+    position: relative;
+    display: block;
+    flex: none;
+    width: calc(var(--r) * 2);
+    min-height: calc(var(--r) * 4);
+    color: var(--color-indigo);
+  }
+
+  .brace > i {
+    position: absolute;
+    border: 0 solid currentColor;
+  }
+
+  .brace > i:nth-child(1) {
+    inset: 0 auto calc(50% + var(--r) - 1px) 0;
+    width: calc(var(--r) + var(--w) / 2);
+    border-width: var(--w) var(--w) 0 0;
+    border-top-right-radius: var(--r);
+  }
+
+  .brace > i:nth-child(2) {
+    inset: calc(50% - var(--r)) 0 auto calc(var(--r) - var(--w) / 2);
+    height: calc(var(--r) + var(--w) / 2);
+    border-width: 0 0 var(--w) var(--w);
+    border-bottom-left-radius: var(--r);
+  }
+
+  .brace > i:nth-child(3) {
+    inset: calc(50% - var(--w) / 2) 0 auto calc(var(--r) - var(--w) / 2);
+    height: calc(var(--r) + var(--w) / 2);
+    border-width: var(--w) 0 0 var(--w);
+    border-top-left-radius: var(--r);
+  }
+
+  .brace > i:nth-child(4) {
+    inset: calc(50% + var(--r) - 1px) auto 0 0;
+    width: calc(var(--r) + var(--w) / 2);
+    border-width: 0 var(--w) var(--w) 0;
+    border-bottom-right-radius: var(--r);
+  }
+
+  .brace-thin {
+    --w: 0.25rem;
+    --r: 0.75rem;
+  }
+
+  .facts > div {
+    display: grid;
+    gap: 0.125rem 2rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .facts dt {
+    color: var(--color-soft);
+  }
+
+  @media (width >= 40rem) {
+    .facts > div {
+      grid-template-columns: 13rem 1fr;
+    }
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .table thead th {
+    color: var(--color-soft);
+    font-weight: 500;
+  }
+
+  .table tbody th {
+    font-weight: 500;
+  }
+
+  .table td {
+    white-space: nowrap;
+  }
+
+  .prose {
+    max-width: 68ch;
+  }
+
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose h2 {
+    margin-top: 1.9em;
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+    letter-spacing: var(--text-heading--letter-spacing);
+  }
+
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li::marker {
+    color: var(--color-green);
+  }
+
+  .prose li + li {
+    margin-top: 0.45em;
+  }
+
+  .prose strong {
+    font-weight: 650;
+  }
+
+  .prose a {
+    color: var(--color-lilac);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    overflow-wrap: anywhere;
+  }
+
+  .prose a:hover {
+    color: var(--color-green);
+  }
+
+  .prose blockquote {
+    padding: 1.5rem;
+    border-radius: var(--radius-panel);
+    background: var(--color-panel);
+  }
+
+  .prose blockquote > p + p {
+    margin-top: 0.75em;
+    color: var(--color-soft);
+  }
+}

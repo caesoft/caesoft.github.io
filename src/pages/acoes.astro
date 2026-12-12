@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import PageHeader from '../components/PageHeader.astro';
+import { texts } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+import { getEvents, getPhotos } from '../lib/content.ts';
+import { formatEventDate } from '../lib/format.ts';
+import { eventPath, ROUTES } from '../lib/routes.ts';
+
+const t = texts.events;
+const events = await getEvents();
+const photos = await getPhotos();
+---
+
+<Base
+  path={ROUTES.events}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: texts.nav.events, path: ROUTES.events }]}
+>
+  <PageHeader title={t.title} lead={t.lead} />
+  <section class="wrap">
+    <h2 class="sr-only">{t.listTitle}</h2>
+    <ul>
+      {
+        events.map(({ id, data }) => (
+          <li class="panel relative grid gap-x-10 gap-y-6 p-6 sm:p-8 md:grid-cols-2">
+            <Image
+              src={data.cover.src}
+              alt=""
+              widths={[480, 720, 886]}
+              sizes="(width >= 48rem) 33rem, 88vw"
+              loading="eager"
+              class="aspect-3/2 w-full rounded-(--radius-tag) object-cover"
+            />
+            <div class="self-center">
+              <h3 class="text-title">
+                <a href={eventPath(id)} class="after:absolute after:inset-0 hover:text-green">{data.title}</a>
+              </h3>
+              <p class="mt-2 text-green">
+                {formatEventDate(data.start)}, {data.venue.name}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="section wrap">
+    <h2 class="text-title">{t.photosTitle}</h2>
+    <ul class="mt-8 gap-8 sm:columns-2 lg:columns-3">
+      {
+        photos.map(({ data }) => (
+          <li class="mb-8 break-inside-avoid">
+            <figure>
+              <Image
+                src={data.src}
+                alt={data.alt}
+                widths={[360, 560, 800]}
+                sizes="(width >= 64rem) 22rem, (width >= 40rem) 45vw, 92vw"
+                class="h-auto w-full rounded-(--radius-tag)"
+              />
+              <figcaption class="mt-3 text-[0.9375rem] text-soft">{data.caption}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

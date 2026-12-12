@@ -1,0 +1,240 @@
+{
+  "nav": {
+    "label": "Principal",
+    "menu": "Menu",
+    "skip": "Pular para o conteúdo",
+    "home": "Início",
+    "logo": "CAESoft, página inicial",
+    "course": "Curso",
+    "curriculum": "Grade",
+    "faculty": "Docentes",
+    "campuses": "Campi",
+    "guide": "Guia do Calouro",
+    "resources": "Recursos",
+    "about": "Sobre",
+    "board": "Diretoria",
+    "events": "Ações",
+    "news": "Notícias",
+    "partners": "Parceiros",
+    "privacy": "Privacidade",
+    "terms": "Termos de uso",
+    "rss": "Notícias por RSS",
+    "contact": "Falar no Instagram"
+  },
+  "home": {
+    "metaTitle": "CAESoft, Centro Acadêmico de Engenharia de Software da UEPA",
+    "metaDescription": "O CAESoft representa os estudantes de Engenharia de Software da UEPA em Ananindeua, Castanhal, Parauapebas e Redenção. Veja grade, notas e guia do calouro.",
+    "title": "Quatro campi, uma voz.",
+    "lead": "Somos o CAESoft, o centro acadêmico de Engenharia de Software da UEPA.",
+    "guide": "Sou calouro",
+    "answersTitle": "Direto ao ponto",
+    "answers": {
+      "grade": "é a média para passar direto",
+      "hours": "horas complementares, para quem entrou a partir de {year}",
+      "semesters": "semestres de curso",
+      "admission": "é a porta de entrada"
+    },
+    "admissionValue": "Enem",
+    "newsTitle": "Notícias",
+    "newsLink": "Todas as notícias",
+    "photosTitle": "Onde a gente está",
+    "photosLink": "Todas as fotos",
+    "boardTitle": "Quem faz",
+    "boardLink": "Conhecer a diretoria",
+    "joinTitle": "Vem com a gente",
+    "joinText": "Estudantes de qualquer campus podem participar."
+  },
+  "map": {
+    "label": "Mapa do Pará com os campi do curso",
+    "distance": "{km} km de Belém"
+  },
+  "course": {
+    "metaTitle": "Curso de Engenharia de Software da UEPA",
+    "metaDescription": "Bacharelado presencial da UEPA com {hours} horas-aula em {semesters} semestres. Veja duração, o que se aprende, como entrar e vagas por campus.",
+    "title": "Engenharia de Software",
+    "lead": "Bacharelado público, gratuito e presencial, em quatro cidades do Pará.",
+    "navLabel": "Páginas do curso",
+    "overview": "Visão geral",
+    "credential": "Bacharelado em Engenharia de Software",
+    "facts": {
+      "semesters": "semestres, com prazo máximo de {maximum}",
+      "hours": "horas-aula, ou {clock} horas",
+      "campuses": "campi no Pará",
+      "extension": "horas-aula de projetos com a comunidade"
+    },
+    "splitTitle": "A carga horária",
+    "split": {
+      "subjects": "Disciplinas",
+      "complementary": "Atividades complementares",
+      "thesis": "Trabalho de conclusão"
+    },
+    "classHours": "horas-aula",
+    "distance": "Até {hours} horas-aula das disciplinas podem ser a distância. O curso foi autorizado pela Resolução 3557/2020 do Conselho Universitário.",
+    "skillsTitle": "O que você aprende",
+    "skills": {
+      "design": "Entender um problema e projetar a solução",
+      "build": "Desenvolver, testar e manter sistemas",
+      "manage": "Planejar prazo, custo e escopo",
+      "infrastructure": "Cuidar de redes, nuvem e servidores"
+    },
+    "admissionTitle": "Como entrar",
+    "admissionSteps": {
+      "school": "Conclua o ensino médio",
+      "exam": "Faça o Enem",
+      "apply": "Inscreva-se no Prosel"
+    },
+    "admissionText": "Datas, documentos e cotas saem no edital, publicado no",
+    "admissionSite": "site do Prosel",
+    "seatsTitle": "Vagas no Prosel {year}",
+    "seats": "{seats} vagas",
+    "reserved": "mais {reserved} para PcD",
+    "noSeats": "Sem vagas neste edital",
+    "admissionSource": "As inscrições terminaram em {date}."
+  },
+  "curriculum": {
+    "metaTitle": "Grade curricular de Engenharia de Software da UEPA",
+    "metaDescription": "Todas as disciplinas de Engenharia de Software da UEPA, semestre por semestre, com carga horária, mais {electives} optativas.",
+    "title": "Grade",
+    "lead": "{semesters} semestres, da lógica ao trabalho de conclusão.",
+    "scope": "Vale para quem ingressou a partir de {year}. Turmas anteriores seguem a matriz do ano de ingresso e podem pedir para migrar. Fale com a coordenação do curso.",
+    "semester": "{number}º semestre",
+    "hoursNote": "Cada hora-aula tem 50 minutos.",
+    "electivesTitle": "Optativas",
+    "electivesLead": "No 8º semestre você escolhe duas, de {hours} horas-aula cada."
+  },
+  "faculty": {
+    "metaTitle": "Docentes de Engenharia de Software da UEPA",
+    "metaDescription": "Os {count} docentes do departamento responsável pelo curso de Engenharia de Software da UEPA, com titulação e currículo Lattes.",
+    "title": "Docentes",
+    "lead": "{count} docentes, {doctors} com doutorado, para os quatro campi.",
+    "lattes": "Lattes",
+    "lattesOf": "Lattes de {name}",
+    "source": "Lista do Departamento de Sistemas Computacionais e Infraestrutura no",
+    "checked": "conferida em dezembro de 2026.",
+    "degrees": {
+      "doctorate": "Doutorado",
+      "master": "Mestrado",
+      "specialization": "Especialização"
+    }
+  },
+  "campuses": {
+    "metaTitle": "Campi com Engenharia de Software na UEPA",
+    "metaDescription": "Engenharia de Software da UEPA em Ananindeua, Castanhal, Parauapebas e Redenção: endereço, contato, turno e vagas em cada campus.",
+    "title": "Campi",
+    "lead": "O mesmo curso, em quatro cidades.",
+    "headquarters": "Sede do CAESoft",
+    "campusMetaTitle": "Engenharia de Software da UEPA em {name}",
+    "campusMetaDescription": "Curso de Engenharia de Software da UEPA em {name}, {number}: endereço, contato, turno, vagas, laboratórios e como falar com o centro acadêmico.",
+    "campusLead": "Engenharia de Software no {number} da UEPA.",
+    "start": "Entrada no {semester}º semestre",
+    "sources": "Fontes:",
+    "directionsTitle": "Como chegar",
+    "directions": "Traçar rota",
+    "showMap": "Mostrar mapa",
+    "mapNote": "O mapa é do Google e só carrega se você clicar.",
+    "mapTitle": "Mapa da UEPA em {name}",
+    "representTitle": "Represente sua turma",
+    "representText": "O CAESoft ainda não tem representante em {name}. Pode ser você.",
+    "shifts": {
+      "morning": "Manhã",
+      "afternoon": "Tarde",
+      "evening": "Noite",
+      "full-day": "Integral"
+    },
+    "regimes": {
+      "modular": "Regime modular",
+      "regular": "Regime não modular"
+    }
+  },
+  "guide": {
+    "metaTitle": "Guia do Calouro de Engenharia de Software da UEPA",
+    "metaDescription": "Nota para passar, exame final, faltas, horas complementares, estágio, monitoria e TCC: o guia de quem entrou em Engenharia de Software na UEPA.",
+    "title": "Guia do Calouro",
+    "lead": "Da matrícula à formatura, nos quatro campi.",
+    "chapters": "Capítulos",
+    "scale": {
+      "label": "De 0 a 4, reprova. De 4 a 8, faz exame final. De 8 a 10, passa direto.",
+      "fail": "Reprova",
+      "exam": "Exame final",
+      "pass": "Passa direto"
+    },
+    "examTitle": "Quanto tirar no exame final",
+    "examAverage": "Sua média",
+    "examGrade": "Nota mínima",
+    "gradingScope": "A regra vem do Regimento Geral da UEPA e vale para todas as turmas.",
+    "hoursCurrent": "Ingresso a partir de {year}",
+    "hoursPrevious": "Ingresso antes de {year}",
+    "classHours": "{hours} horas-aula",
+    "activitiesTitle": "Quanto conta cada atividade",
+    "activity": "Atividade",
+    "limitEach": "Por vez",
+    "limitTotal": "Total",
+    "activitiesNote": "Em horas de 60 minutos. A lista completa está na",
+    "activitiesCheck": "Confirme com a coordenação a regra da sua turma.",
+    "more": "Ficou alguma dúvida? Veja os",
+    "moreLink": "recursos para estudantes"
+  },
+  "resources": {
+    "metaTitle": "Recursos para estudantes",
+    "metaDescription": "SIGAA, PPC, atividades complementares, estágio, livros e bases de pesquisa: os links que estudantes de Engenharia de Software da UEPA mais precisam.",
+    "title": "Recursos",
+    "lead": "Os links que você mais precisa, em um lugar só."
+  },
+  "board": {
+    "metaTitle": "Diretoria, {term}",
+    "metaDescription": "Quem compõe a diretoria do CAESoft na {term} e o que cada pessoa faz no centro acadêmico de Engenharia de Software da UEPA.",
+    "title": "Diretoria",
+    "lead": "{term}.",
+    "photoOf": "Foto de {name}",
+    "linkedinOf": "LinkedIn de {name}"
+  },
+  "events": {
+    "metaTitle": "Ações e eventos do CAESoft",
+    "metaDescription": "Eventos, feiras vocacionais e aulas de nivelamento que o CAESoft organizou ou apoiou, com fotos e datas.",
+    "title": "Ações",
+    "lead": "Eventos, feiras e aulas.",
+    "listTitle": "Eventos",
+    "photosTitle": "Fotos",
+    "date": "Data",
+    "place": "Local",
+    "organizers": "Organização",
+    "page": "Ver a página do evento"
+  },
+  "news": {
+    "metaTitle": "Notícias",
+    "metaDescription": "Conquistas, avisos e oportunidades para estudantes de Engenharia de Software da UEPA, nos quatro campi do curso.",
+    "title": "Notícias",
+    "allCampuses": "Todos os campi",
+    "source": "Com informações de"
+  },
+  "partners": {
+    "metaTitle": "Parceiros",
+    "metaDescription": "As comunidades e grupos de tecnologia e educação que trabalham com o CAESoft, e como propor uma parceria com o centro acadêmico da UEPA.",
+    "title": "Parceiros",
+    "lead": "Gente boa para conhecer.",
+    "joinTitle": "Quer ser parceiro?",
+    "joinText": "Conte a sua ideia para a gente.",
+    "joinLink": "Escrever para o CAESoft",
+    "joinSubject": "Parceria com o CAESoft"
+  },
+  "source": {
+    "label": "Fonte:",
+    "scope": "Vale para quem ingressou a partir de {year}."
+  },
+  "prose": {
+    "updated": "Atualizado em {date}"
+  },
+  "footer": {
+    "study": "Estudar aqui",
+    "center": "Centro acadêmico",
+    "social": "Redes",
+    "disclaimer": "Site mantido por estudantes. Não é um canal oficial da {university}.",
+    "credits": "Desenvolvido por",
+    "license": "Código sob licença MIT e textos sob CC BY 4.0."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "metaDescription": "Este endereço não existe no site do CAESoft. Veja os caminhos que funcionam.",
+    "lead": "Estes caminhos funcionam:"
+  }
+}

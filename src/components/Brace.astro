@@ -1,0 +1,10 @@
+---
+/** The brace from the logo, drawn to any height. It groups the items beside it. */
+interface Props {
+  thin?: boolean;
+  class?: string;
+}
+const { thin = false, class: className } = Astro.props;
+---
+
+<span class:list={['brace', thin && 'brace-thin', className]} aria-hidden="true"><i></i><i></i><i></i><i></i></span>

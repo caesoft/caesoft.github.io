@@ -1,0 +1,77 @@
+---
+import Wordmark from '../assets/brand/wordmark.svg';
+import { texts } from '../i18n/index.ts';
+import { site } from '../lib/data.ts';
+import { ROUTES } from '../lib/routes.ts';
+
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+const t = texts.nav;
+const items = [
+  [t.course, ROUTES.course],
+  [t.campuses, ROUTES.campuses],
+  [t.guide, ROUTES.guide],
+  [t.news, ROUTES.news],
+  [t.about, ROUTES.about],
+] as const;
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-20 border-b border-line bg-night">
+  <div class="wrap flex h-18 items-center justify-between gap-6">
+    <a href={ROUTES.home} class="shrink-0 py-2">
+      <Wordmark width={115} height={42} aria-hidden="true" />
+      <span class="sr-only">{t.logo}</span>
+    </a>
+
+    <nav aria-label={t.label} class="hidden items-center gap-7 lg:flex">
+      <ul class="flex gap-7">
+        {
+          items.map(([label, href]) => (
+            <li>
+              <a
+                href={href}
+                aria-current={isCurrent(href) ? 'page' : undefined}
+                class="block py-2 decoration-green decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={site.links.instagram} class="button button-main">{t.contact}</a>
+    </nav>
+
+    <button type="button" popovertarget="menu" class="button lg:hidden">{t.menu}</button>
+  </div>
+
+  <nav
+    id="menu"
+    popover
+    aria-label={t.label}
+    class="inset-auto top-18 right-0 left-0 m-0 max-h-[calc(100dvh-4.5rem)] w-full overflow-y-auto border-b border-line bg-night text-ice"
+  >
+    <ul class="wrap pt-2 pb-6">
+      {
+        items.map(([label, href]) => (
+          <li class="border-b border-line">
+            <a
+              href={href}
+              aria-current={isCurrent(href) ? 'page' : undefined}
+              class="block py-4 font-display text-lg font-semibold aria-[current=page]:text-green"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-5">
+        <a href={site.links.instagram} class="button button-main w-full">{t.contact}</a>
+      </li>
+    </ul>
+  </nav>
+</header>

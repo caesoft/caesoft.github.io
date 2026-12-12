@@ -1,0 +1,83 @@
+# Curriculum from PPC 2025, p. 36 to 39. Hours are class hours of 50 minutes.
+# distance: how many of those hours may be taught remotely.
+semesters:
+  - - { name: Algoritmos e Programação Estruturada, hours: 80, distance: 20 }
+    - { name: "Cultura, Sociedade e Tecnologia", hours: 80, distance: 40 }
+    - { name: Fundamentos de Sistemas Operacionais, hours: 80, distance: 40 }
+    - { name: Lógica Computacional, hours: 80, distance: 20 }
+    - { name: Programação Web I, hours: 80, distance: 20 }
+  - - { name: Banco de Dados I, hours: 80, distance: 20 }
+    - { name: "Estrutura de Dados, Pesquisa e Ordenação", hours: 80, distance: 20 }
+    - { name: Fundamentos de Engenharia de Software, hours: 60, distance: 30 }
+    - { name: Programação Web II, hours: 80, distance: 20 }
+    - { name: Projeto Extensionista I, hours: 80, distance: 15, kind: extension }
+  - - { name: Análise Orientada a Objetos, hours: 60, distance: 30 }
+    - { name: Banco de Dados II, hours: 80, distance: 20 }
+    - { name: Processos de Desenvolvimento de Software, hours: 80, distance: 40 }
+    - { name: Programação Orientada a Objetos, hours: 90, distance: 20 }
+    - { name: Projeto Extensionista II, hours: 80, distance: 15, kind: extension }
+  - - { name: Análise e Projeto de Algoritmos, hours: 80, distance: 20 }
+    - { name: Banco de Dados III, hours: 80, distance: 20 }
+    - { name: Linguagens Formais e Compiladores, hours: 80, distance: 40 }
+    - { name: Microcontroladores e Microprocessadores, hours: 90, distance: 30 }
+    - { name: Projeto Extensionista III, hours: 80, distance: 15, kind: extension }
+  - - { name: Arquitetura de Software, hours: 80, distance: 40 }
+    - { name: Estatística Aplicada à Informática, hours: 80, distance: 0 }
+    - { name: Fundamentos e Projeto de Redes de Computadores, hours: 80, distance: 40 }
+    - { name: Gerência de Projetos, hours: 80, distance: 40 }
+    - { name: Programação Mobile, hours: 80, distance: 20 }
+    - { name: Projeto Extensionista IV, hours: 80, distance: 15, kind: extension }
+  - - { name: Gestão de Infraestrutura de Redes, hours: 80, distance: 40 }
+    - { name: Interação Humano-Computador, hours: 80, distance: 40 }
+    - { name: Inteligência Computacional, hours: 80, distance: 20 }
+    - { name: Sistemas Multirrobóticos, hours: 80, distance: 0 }
+    - { name: Projeto Extensionista V, hours: 80, distance: 15, kind: extension }
+  - - { name: Desenvolvimento com Containers, hours: 80, distance: 40 }
+    - { name: Estimativa de Software, hours: 80, distance: 20 }
+    - { name: Projeto de Trabalho de Conclusão de Curso, hours: 80, distance: 20 }
+    - { name: Ciência de Dados, hours: 80, distance: 20 }
+    - { name: Teste de Software, hours: 80, distance: 20 }
+  - - { name: Cibersegurança, hours: 80, distance: 40 }
+    - { name: DevOps - Integração e Entrega Contínuas, hours: 80, distance: 40 }
+    - { name: Inovação Tecnológica e Empreendedorismo, hours: 60, distance: 30 }
+    - { name: Primeira optativa, hours: 80, distance: 60 }
+    - { name: Segunda optativa, hours: 80, distance: 60 }
+    - { name: Trabalho de Conclusão de Curso, hours: 120, distance: 0, kind: thesis }
+
+electives:
+  hours: 80
+  names:
+    - Acessibilidade e Inclusão Digital
+    - Agilidade em Software
+    - Análise de Projetos com Design Thinking
+    - Análise e Visualização de Dados
+    - Computação em Nuvem
+    - Computação Evolutiva
+    - Design de Produtos Interativos com Internet das Coisas
+    - Direito Aplicado à Informática
+    - Direitos Humanos e dos Povos Tradicionais
+    - Educação Socioambiental
+    - Escrita de Artigos Científicos
+    - Fundamentos de Sistemas de Informação
+    - Gerência da Conectividade Computacional
+    - Governança de TIC
+    - Inglês Instrumental
+    - Inteligência Artificial Generativa
+    - Introdução ao Desenvolvimento de Jogos Digitais
+    - Linguagem Brasileira de Sinais (Libras)
+    - Logística e Supply Chain
+    - Marketing Relacional
+    - Mineração de Dados
+    - Multimídia e Interatividade
+    - Realidade Virtual
+    - Redes Neurais Artificiais
+    - Robótica Móvel
+    - Sistemas Fuzzy
+    - Tecnologia em Contexto Social
+    - Tecnologias Assistivas
+    - Tópicos Especiais em Banco de Dados
+    - Tópicos Especiais em Ciência de Dados
+    - Tópicos Especiais em Computação
+    - Tópicos Especiais em Engenharia de Software
+    - Tópicos Especiais em Inteligência Computacional
+    - Tópicos Especiais em Redes de Computadores

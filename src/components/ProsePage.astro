@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import { fill, texts } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/format.ts';
+import PageHeader from './PageHeader.astro';
+
+interface Props {
+  /** File name in src/content/pages, also used as the address. */
+  id: 'sobre' | 'politica-privacidade' | 'termos-uso';
+}
+
+const { id } = Astro.props;
+const entry = await getEntry('pages', id);
+if (!entry) throw new Error(`Missing src/content/pages/${id}.md`);
+const { title, description, updated } = entry.data;
+const { Content } = await render(entry);
+const path = `/${id}`;
+---
+
+<Base path={path} title={title} description={description} crumbs={[{ name: title, path }]}>
+  <PageHeader title={title}><slot name="header" /></PageHeader>
+  <slot />
+  <div class="wrap pb-[clamp(3rem,6vw,5.5rem)]">
+    <div class="prose"><Content /></div>
+    <p class="mt-12 text-sm text-soft">{fill(texts.prose.updated, { date: formatDate(updated) })}</p>
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  graph: Record<string, unknown>[];
+}
+// "<" is escaped so that no text can close the script element.
+const json = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': Astro.props.graph,
+}).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

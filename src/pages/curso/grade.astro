@@ -1,0 +1,72 @@
+---
+import Brace from '../../components/Brace.astro';
+import CourseNav from '../../components/CourseNav.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { fill, texts } from '../../i18n/index.ts';
+import Base from '../../layouts/Base.astro';
+import { course, curriculum, sumHours } from '../../lib/data.ts';
+import { ROUTES } from '../../lib/routes.ts';
+
+const t = texts.curriculum;
+const { semesters, electives } = curriculum;
+---
+
+<Base
+  path={ROUTES.curriculum}
+  title={t.metaTitle}
+  description={fill(t.metaDescription, { electives: electives.names.length })}
+  crumbs={[
+    { name: texts.nav.course, path: ROUTES.course },
+    { name: texts.nav.curriculum, path: ROUTES.curriculum },
+  ]}
+>
+  <PageHeader title={t.title} lead={fill(t.lead, { semesters: semesters.length })}>
+    <CourseNav path={ROUTES.curriculum} />
+  </PageHeader>
+
+  <div class="wrap">
+    {
+      semesters.map((subjects, index) => (
+        <section class="grid items-center gap-x-10 gap-y-4 border-b border-line py-8 first:pt-0 md:grid-cols-[11rem_1fr]">
+          <h2 class="flex items-baseline gap-3 self-start md:block">
+            <span class="font-display text-5xl leading-none font-extrabold tracking-tighter text-lilac md:text-7xl" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span class="text-base font-normal text-soft">{fill(t.semester, { number: index + 1 })}</span>
+          </h2>
+          <div class="flex items-stretch gap-3 sm:gap-6">
+            <ul class="flex-1">
+              {subjects.map(({ name, hours }) => (
+                <li class="flex items-baseline justify-between gap-4 py-1.5">
+                  <span>{name}</span>
+                  <span class="text-soft tabular-nums">{hours}</span>
+                </li>
+              ))}
+            </ul>
+            <Brace thin />
+            <p class="w-20 self-center sm:w-28">
+              <span class="block font-display text-2xl font-[650]">{sumHours(subjects)}</span>
+              <span class="text-sm text-soft">{texts.course.classHours}</span>
+            </p>
+          </div>
+        </section>
+      ))
+    }
+    <div class="pb-[clamp(3rem,6vw,5.5rem)]">
+      <p class="mt-8 max-w-[68ch] text-soft">{fill(t.scope, { year: course.appliesFrom })} {t.hoursNote}</p>
+      <SourceNote pages="p. 36-38" scope="" />
+    </div>
+  </div>
+
+  <section class="bg-panel">
+    <div class="wrap section">
+      <h2 class="text-title">{t.electivesTitle}</h2>
+      <p class="mt-4 text-soft">{fill(t.electivesLead, { hours: electives.hours })}</p>
+      <ul class="mt-8 flex flex-wrap gap-2">
+        {electives.names.map((name) => <li class="rounded-(--radius-tag) bg-night px-4 py-2">{name}</li>)}
+      </ul>
+      <SourceNote pages="p. 38, 39" scope="" />
+    </div>
+  </section>
+</Base>

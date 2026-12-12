@@ -1,0 +1,91 @@
+---
+import Gear from '../assets/brand/symbol.svg';
+import { fill, texts } from '../i18n/index.ts';
+import { site } from '../lib/data.ts';
+import { ROUTES } from '../lib/routes.ts';
+
+const { nav, footer } = texts;
+const groups = [
+  {
+    title: footer.study,
+    items: [
+      [nav.course, ROUTES.course],
+      [nav.curriculum, ROUTES.curriculum],
+      [nav.faculty, ROUTES.faculty],
+      [nav.campuses, ROUTES.campuses],
+      [nav.guide, ROUTES.guide],
+      [nav.resources, ROUTES.resources],
+    ],
+  },
+  {
+    title: footer.center,
+    items: [
+      [nav.about, ROUTES.about],
+      [nav.board, ROUTES.board],
+      [nav.events, ROUTES.events],
+      [nav.news, ROUTES.news],
+      [nav.partners, ROUTES.partners],
+    ],
+  },
+  {
+    title: footer.social,
+    items: [
+      ['Instagram', site.links.instagram],
+      ['LinkedIn', site.links.linkedin],
+      ['GitHub', site.links.github],
+      [nav.rss, '/rss.xml'],
+    ],
+  },
+] as const;
+---
+
+<footer class="border-t border-line">
+  <div class="wrap grid gap-12 py-14 lg:grid-cols-[18rem_1fr]">
+    <div>
+      <Gear width={120} height={60} class="text-lilac" aria-hidden="true" />
+      <p class="mt-5 text-soft">{site.fullName}</p>
+      <address class="mt-4 text-[0.9375rem] not-italic">
+        <a href={`mailto:${site.email}`} class="link inline-block py-1">{site.email}</a><br />
+        <a href={`tel:${site.phone.link}`} class="link inline-block py-1">{site.phone.label}</a>
+      </address>
+    </div>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+      {
+        groups.map(({ title, items }) => (
+          <div>
+            <h2 class="mb-3 text-base">{title}</h2>
+            <ul class="text-[0.9375rem]">
+              {items.map(([label, href]) => (
+                <li>
+                  <a href={href} class="inline-block py-1 text-soft hover:text-ice hover:underline">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="wrap pb-10 text-sm text-soft">
+    <div class="grid gap-2 border-t border-line pt-6">
+      <p>{fill(footer.disclaimer, { university: site.university.name })}</p>
+      <p>
+        {footer.credits}{' '}
+        {
+          site.credits.map(({ name, url }, index) => (
+            <>
+              {index > 0 && ', '}
+              <a href={url} class="underline hover:text-ice">{name}</a>
+            </>
+          ))
+        }. {footer.license}
+      </p>
+      <p>
+        <a href={ROUTES.privacy} class="mr-5 inline-block py-1 underline hover:text-ice">{nav.privacy}</a>
+        <a href={ROUTES.terms} class="inline-block py-1 underline hover:text-ice">{nav.terms}</a>
+      </p>
+    </div>
+  </div>
+</footer>

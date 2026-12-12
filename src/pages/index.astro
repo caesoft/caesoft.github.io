@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { Clock, GraduationCap, Layers, Target } from '@lucide/astro';
+import HashLinkRedirect from '../components/HashLinkRedirect.astro';
+import NewsCard from '../components/NewsCard.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import RegionMap from '../components/RegionMap.astro';
+import { fill, texts } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+import { getBoard, getNews, getPhotos } from '../lib/content.ts';
+import { course, site } from '../lib/data.ts';
+import { formatGrade, formatNumber } from '../lib/format.ts';
+import { ROUTES } from '../lib/routes.ts';
+
+const LATEST_NEWS = 2;
+const HOME_PHOTOS = 4;
+
+const t = texts.home;
+const news = (await getNews()).slice(0, LATEST_NEWS);
+const photos = (await getPhotos()).slice(0, HOME_PHOTOS);
+const board = await getBoard();
+const answers = [
+  {
+    value: formatGrade(course.grading.directApproval),
+    label: t.answers.grade,
+    href: `${ROUTES.guide}#como-passar`,
+    Drawing: Target,
+    color: 'bg-green text-night',
+  },
+  {
+    value: formatNumber(course.classHours.complementary),
+    label: fill(t.answers.hours, { year: course.appliesFrom }),
+    href: `${ROUTES.guide}#horas-complementares`,
+    Drawing: Clock,
+    color: 'bg-indigo text-ice',
+  },
+  {
+    value: formatNumber(course.semesters.minimum),
+    label: t.answers.semesters,
+    href: ROUTES.curriculum,
+    Drawing: Layers,
+    color: 'bg-lilac text-night',
+  },
+  {
+    value: t.admissionValue,
+    label: t.answers.admission,
+    href: `${ROUTES.course}#como-entrar`,
+    Drawing: GraduationCap,
+    color: 'bg-ice text-night',
+  },
+];
+---
+
+<Base path={ROUTES.home} title={t.metaTitle} description={t.metaDescription}>
+  <section class="wrap grid items-center gap-x-10 gap-y-12 py-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[1.05fr_1fr]">
+    <div>
+      <h1 class="text-hero max-w-[8ch]">{t.title}</h1>
+      <p class="mt-7 max-w-[36ch] text-xl text-soft">{t.lead}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={site.links.instagram} class="button button-main">{texts.nav.contact}</a>
+        <a href={ROUTES.guide} class="button">{t.guide}</a>
+      </div>
+    </div>
+    <div class="mx-auto w-full max-w-[42rem] pr-16 sm:pr-20"><RegionMap /></div>
+  </section>
+
+  <PhotoBand photos={photos} />
+
+  <section class="section wrap">
+    <h2 class="text-title">{t.answersTitle}</h2>
+    <ul class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+      {
+        answers.map(({ value, label, href, Drawing, color }) => (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                'flex h-full flex-col justify-between gap-10 rounded-(--radius-panel) p-5 transition-transform hover:-translate-y-1 sm:p-7',
+                color,
+              ]}
+            >
+              <Drawing size={44} stroke-width={1.75} aria-hidden="true" />
+              <span>
+                <span class="block font-display text-5xl leading-none font-extrabold tracking-tighter sm:text-6xl">{value}</span>{' '}
+                <span class="mt-3 block leading-snug">{label}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap pb-[clamp(3rem,6vw,5.5rem)]">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+      <h2 class="text-title">{t.newsTitle}</h2>
+      <a href={ROUTES.news} class="link py-1">{t.newsLink}</a>
+    </div>
+    <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
+      {news.map((entry) => <NewsCard entry={entry} heading="h3" />)}
+    </div>
+  </section>
+
+  <section class="bg-panel">
+    <div class="wrap section">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+        <h2 class="text-title">{t.boardTitle}</h2>
+        <a href={ROUTES.board} class="link py-1">{t.boardLink}</a>
+      </div>
+      <ul class="grid grid-cols-4 gap-2 sm:gap-4 lg:grid-cols-8">
+        {
+          board.map(({ data }) => (
+            <li>
+              <Image
+                src={data.photo}
+                alt={data.name}
+                widths={[96, 160, 280]}
+                sizes="(width >= 64rem) 8.5rem, 23vw"
+                class="aspect-square w-full rounded-(--radius-tag) object-cover"
+              />
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+        <p>
+          <span class="text-title block font-display font-[650]">{t.joinTitle}</span>
+          <span class="text-soft">{t.joinText}</span>
+        </p>
+        <a href={site.links.instagram} class="button button-main">{texts.nav.contact}</a>
+      </div>
+    </div>
+  </section>
+  <HashLinkRedirect />
+</Base>

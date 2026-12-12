@@ -1,0 +1,39 @@
+---
+import { CircleCheck, CircleX, PenLine } from '@lucide/astro';
+import { texts } from '../i18n/index.ts';
+import { course } from '../lib/data.ts';
+import { formatNumber } from '../lib/format.ts';
+
+const MAXIMUM = 10;
+const { finalExamFrom, directApproval } = course.grading;
+const t = texts.guide.scale;
+const bands = [
+  { from: 0, to: finalExamFrom, label: t.fail, Drawing: CircleX, color: 'bg-coral' },
+  { from: finalExamFrom, to: directApproval, label: t.exam, Drawing: PenLine, color: 'bg-lilac' },
+  { from: directApproval, to: MAXIMUM, label: t.pass, Drawing: CircleCheck, color: 'bg-green' },
+];
+---
+
+<div role="img" aria-label={t.label} class="max-w-[46rem]">
+  <div class="flex gap-1">
+    {
+      bands.map(({ from, to, label, Drawing, color }) => (
+        <div style={`flex:${to - from} 1 0`} class="min-w-0">
+          <div
+            class:list={[
+              'flex h-32 flex-col items-center justify-center gap-2 rounded-(--radius-tag) px-1 text-center text-night sm:h-40',
+              color,
+            ]}
+          >
+            <Drawing size={32} stroke-width={2} />
+            <span class="font-display text-[0.8125rem] leading-tight font-bold sm:text-lg">{label}</span>
+          </div>
+          <div class="mt-2 flex justify-between font-display font-bold tabular-nums">
+            <span>{formatNumber(from)}</span>
+            {to === MAXIMUM && <span>{formatNumber(to)}</span>}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
