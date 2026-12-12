@@ -1,0 +1,14 @@
+# Weekly check of links to other sites. Links inside the site are covered by tests/site.
+base_url = "https://caesoft.github.io"
+scheme = ["https", "http"]
+exclude = [
+  '^https://caesoft\.github\.io',
+  # These refuse automated visits even when the page exists.
+  '^https://www\.linkedin\.com',
+  '^https://www\.instagram\.com',
+  '^https://www\.google\.com/maps',
+  '^https://lattes\.cnpq\.br',
+]
+timeout = 30
+max_retries = 3
+accept = ["200..=299", 429]
