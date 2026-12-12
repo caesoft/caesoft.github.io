@@ -37,7 +37,7 @@ credits:
   - { name: Thaylan Fonseca, url: https://github.com/thaylanbf1 }
 
 # Token from Google Search Console ("HTML tag" option).
-googleSiteVerification: ""
+googleSiteVerification: "9G_1o_0VpFPI0krc_AA-8bs0ZeGbn960_8I2OP4MxHs"
 
 # Public key that proves to IndexNow that we own the address. Any 32 hexadecimal digits will do.
 indexNowKey: 3af52db5d7210ac22244a44ac0d8c22d
