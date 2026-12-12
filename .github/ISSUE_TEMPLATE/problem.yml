@@ -1,0 +1,19 @@
+name: Problema no site (problem)
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu e o que você esperava? (what happened and what you expected)
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Endereço da página (page)
+  - type: input
+    id: device
+    attributes:
+      label: Aparelho e navegador (device and browser)
+      placeholder: Android, Chrome
