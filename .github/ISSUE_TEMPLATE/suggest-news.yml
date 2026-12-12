@@ -1,0 +1,15 @@
+name: Sugerir notícia ou evento (suggest news)
+description: An achievement, notice, event or opportunity for students
+labels: [enhancement]
+body:
+  - type: textarea
+    id: news
+    attributes:
+      label: O que aconteceu ou vai acontecer? (what happened)
+      description: Inclua data, local e quem participou.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link ou contato para confirmar (source)

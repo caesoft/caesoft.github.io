@@ -1,0 +1,56 @@
+# Resources page. Each group becomes a list.
+- title: Vida acadêmica
+  icon: school
+  items:
+    - { name: SIGAA, url: https://sigaa.uepa.br, text: "Notas, frequência, histórico e turmas." }
+    - {
+        name: PPC 2025,
+        url: https://ccnt.uepa.br/wp-content/uploads/2026/03/PPC-2025-20250917-Presencial.pdf,
+        text: "Projeto pedagógico do curso, com ementas e regras. Vale para quem ingressou a partir de 2026.",
+      }
+    - {
+        name: Resolução de atividades complementares,
+        url: https://drive.google.com/file/d/1fxje6407EnBsab_yC0YJ0zx9ou6BMXMM/view,
+        text: "Lista do que conta e o limite de cada atividade. É de 2024, anterior ao PPC 2025.",
+      }
+    - {
+        name: Guia do estágio,
+        url: https://drive.google.com/drive/folders/1WBWHWh4fRgikgVkjKJR3gehtPdd2bCea,
+        text: "Passo a passo escrito pelo professor Gleisson Mendes.",
+      }
+- title: Livros e pesquisa
+  icon: library
+  items:
+    - {
+        name: Acervo de livros do CAESoft,
+        url: https://docs.google.com/document/d/162w5iYMEwGCOiqg1avuauMHi3q5FqgkzSksQFK_rpec/edit?usp=sharing,
+        text: "Empréstimo por 10 dias, com até duas renovações. Peça pelo Instagram do CAESoft.",
+      }
+    - {
+        name: Minha Biblioteca,
+        url: https://sigaa.uepa.br,
+        text: "Livros digitais usados nas disciplinas. O acesso é pelo SIGAA.",
+      }
+    - {
+        name: Biblioteca Digital de TCC,
+        url: https://bibliotecadigitaldetcc.uepa.br,
+        text: "Trabalhos de conclusão de curso da UEPA.",
+      }
+    - {
+        name: Periódicos da CAPES,
+        url: https://www.periodicos.capes.gov.br,
+        text: "Artigos científicos. Fora da universidade, entre com a credencial CAFe.",
+      }
+    - {
+        name: Credencial CAFe,
+        url: https://dspd.uepa.br/servicos/siscafe,
+        text: "Conta única para acessar serviços de várias instituições de pesquisa.",
+      }
+- title: Para começar a programar
+  icon: code
+  items:
+    - {
+        name: Material do nivelamento,
+        url: https://drive.google.com/drive/folders/1O6s49U1shpVsLIedCh0rJ2MaLVxzUo2j,
+        text: "Aulas que o CAESoft preparou para calouros em 2025.",
+      }

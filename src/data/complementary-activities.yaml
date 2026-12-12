@@ -1,0 +1,10 @@
+# The most common activities of Resolution 001/2024. Limits in hours of 60 minutes.
+- { name: Monitoria, each: 300, total: 300 }
+- { name: Projeto de extensão, each: 300, total: 300 }
+- { name: Projeto de pesquisa, each: 300, total: 300 }
+- { name: Eventos científicos e culturais, each: 40, total: 200 }
+- { name: Cursos presenciais ou a distância, each: 30, total: 180 }
+- { name: Grupos de estudos com professor, each: 50, total: 150 }
+- { name: Maratona de programação ou hackathon, each: 30, total: 120 }
+- { name: Representação estudantil, each: 15, total: 120 }
+- { name: Assistir a defesas de TCC, each: 2, total: 60 }

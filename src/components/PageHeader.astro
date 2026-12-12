@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<header class="wrap pt-[clamp(2.5rem,6vw,5rem)] pb-[clamp(2rem,4vw,3rem)]">
+  <h1 class="text-display max-w-[20ch]">{title}</h1>
+  {lead && <p class="mt-6 max-w-[62ch] text-lg text-soft">{lead}</p>}
+  <slot />
+</header>

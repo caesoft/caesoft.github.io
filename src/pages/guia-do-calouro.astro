@@ -1,0 +1,156 @@
+---
+import { render } from 'astro:content';
+import GradeScale from '../components/GradeScale.astro';
+import Icon from '../components/Icon.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SourceNote from '../components/SourceNote.astro';
+import { fill, texts } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+import { getGuide } from '../lib/content.ts';
+import { complementaryActivities, course } from '../lib/data.ts';
+import { formatGrade } from '../lib/format.ts';
+import { examTable } from '../lib/grading.ts';
+import { ROUTES } from '../lib/routes.ts';
+
+const t = texts.guide;
+const { classHours, previousCurriculum, appliesFrom } = course;
+const chapters = await Promise.all(
+  (await getGuide()).map(async (entry) => ({
+    id: entry.id,
+    ...entry.data,
+    Content: (await render(entry)).Content,
+  })),
+);
+const requirements = [
+  {
+    label: fill(t.hoursCurrent, { year: appliesFrom }),
+    hours: classHours.complementary,
+    color: 'bg-green text-night',
+  },
+  {
+    label: fill(t.hoursPrevious, { year: appliesFrom }),
+    hours: previousCurriculum.complementaryClassHours,
+    color: 'bg-lilac text-night',
+  },
+];
+const longest = Math.max(...requirements.map(({ hours }) => hours));
+---
+
+<Base
+  path={ROUTES.guide}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: texts.nav.guide, path: ROUTES.guide }]}
+>
+  <PageHeader title={t.title} lead={t.lead}>
+    <nav aria-label={t.chapters} class="mt-10">
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        {
+          chapters.map(({ id, title, icon }) => (
+            <li>
+              <a href={`#${id}`} class="panel flex h-full flex-col gap-4 p-4 hover:bg-indigo">
+                <Icon name={icon} size={36} class="text-green" />
+                <span class="text-[0.9375rem] leading-snug">{title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHeader>
+
+  <div class="wrap pb-[clamp(3rem,6vw,5.5rem)]">
+    {
+      chapters.map(({ id, title, icon, block, Content }) => (
+        <section id={id} class="grid gap-x-12 gap-y-6 border-t border-line py-12 md:grid-cols-[6rem_1fr]">
+          <span class="flex size-16 items-center justify-center rounded-(--radius-tag) bg-indigo md:size-24">
+            <Icon name={icon} size={44} />
+          </span>
+          <div class="min-w-0">
+            <h2 class="text-title mb-6">{title}</h2>
+            {block === 'grading' && (
+              <div class="mb-8">
+                <GradeScale />
+              </div>
+            )}
+            {block === 'complementary' && (
+              <ul class="mb-8 grid max-w-[46rem] gap-3">
+                {requirements.map(({ label, hours, color }) => (
+                  <li
+                    class:list={['rounded-(--radius-tag) px-5 py-4', color]}
+                    style={`width:${(hours / longest) * 100}%`}
+                  >
+                    <span class="block font-display text-3xl font-extrabold tracking-tighter sm:text-4xl">
+                      {fill(t.classHours, { hours })}
+                    </span>
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div class="prose">
+              <Content />
+            </div>
+            {block === 'grading' && (
+              <div class="mt-8 max-w-[46rem]">
+                <h3 class="text-heading">{t.examTitle}</h3>
+                <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label={t.examTitle}>
+                  <table class="table">
+                    <tbody>
+                      <tr>
+                        <th scope="row">{t.examAverage}</th>
+                        {examTable().map(({ average }) => (
+                          <td>{formatGrade(average)}</td>
+                        ))}
+                      </tr>
+                      <tr class="font-display font-bold text-green">
+                        <th scope="row">{t.examGrade}</th>
+                        {examTable().map(({ exam }) => (
+                          <td>{formatGrade(exam)}</td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <SourceNote pages="p. 85, 86" scope={t.gradingScope} />
+              </div>
+            )}
+            {block === 'complementary' && (
+              <div class="mt-8 max-w-[46rem]">
+                <h3 class="text-heading">{t.activitiesTitle}</h3>
+                <table class="table mt-3">
+                  <thead>
+                    <tr>
+                      <th scope="col">{t.activity}</th>
+                      <th scope="col">{t.limitEach}</th>
+                      <th scope="col">{t.limitTotal}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {complementaryActivities.map(({ name, each, total }) => (
+                      <tr>
+                        <th scope="row">{name}</th>
+                        <td>{each} h</td>
+                        <td>{total} h</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="mt-6 text-sm text-soft">
+                  {t.activitiesNote}{' '}
+                  <a href={previousCurriculum.source.url} class="link">
+                    {previousCurriculum.source.name}
+                  </a>
+                  . {t.activitiesCheck}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      ))
+    }
+    <p class="border-t border-line pt-8 text-soft">
+      {t.more} <a href={ROUTES.resources} class="link">{t.moreLink}</a>.
+    </p>
+  </div>
+</Base>

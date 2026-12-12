@@ -1,0 +1,21 @@
+name: Informação errada (wrong information)
+description: A rule, date, name, link or number that is wrong on the site
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Em qual página? (page)
+      placeholder: https://caesoft.github.io/curso/grade
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: O que está errado e qual é o dado certo? (what is wrong and what is right)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Onde podemos conferir? (source)

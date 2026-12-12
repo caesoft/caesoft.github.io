@@ -1,0 +1,31 @@
+---
+import { texts } from '../i18n/index.ts';
+import { ROUTES } from '../lib/routes.ts';
+
+interface Props {
+  path: string;
+}
+const items = [
+  [texts.course.overview, ROUTES.course],
+  [texts.nav.curriculum, ROUTES.curriculum],
+  [texts.nav.faculty, ROUTES.faculty],
+] as const;
+---
+
+<nav aria-label={texts.course.navLabel} class="mt-8">
+  <ul class="flex flex-wrap gap-x-7 gap-y-1 border-b border-line">
+    {
+      items.map(([label, href]) => (
+        <li>
+          <a
+            href={href}
+            aria-current={Astro.props.path === href ? 'page' : undefined}
+            class="-mb-px block border-b-4 border-transparent py-3 hover:border-lilac aria-[current=page]:border-green"
+          >
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

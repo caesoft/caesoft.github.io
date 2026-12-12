@@ -1,0 +1,53 @@
+---
+import { fill, texts } from '../i18n/index.ts';
+import { getCampuses } from '../lib/content.ts';
+import { formatNumber } from '../lib/format.ts';
+import { labelSide, locate, regionMap } from '../lib/region.ts';
+import { campusPath } from '../lib/routes.ts';
+
+interface Props {
+  /** Highlights one campus. Leave out to show all of them as links. */
+  active?: string;
+  class?: string;
+}
+
+const { active, class: className } = Astro.props;
+const campuses = await getCampuses();
+const pins = campuses.map(({ id, data }) => {
+  const others = campuses
+    .filter((campus) => campus.id !== id)
+    .map((campus) => campus.data.position);
+  const { left, top } = locate(data.position);
+  return { id, data, side: labelSide(data.position, others), style: `left:${left}%;top:${top}%` };
+});
+---
+
+<div class:list={['relative', className]} style={`aspect-ratio:${regionMap.aspectRatio}`}>
+  <svg viewBox={regionMap.viewBox} class="h-full w-full" aria-hidden="true">
+    <path d={regionMap.path} fill="var(--color-indigo)" />
+  </svg>
+  {
+    active ? (
+      pins.map(({ id, style }) => (
+        <span class:list={['pin', id === active ? 'pin-active' : 'pin-quiet']} style={style} aria-hidden="true" />
+      ))
+    ) : (
+      <ul aria-label={texts.map.label}>
+        {pins.map(({ id, data, side, style }) => (
+          <li>
+            <a href={campusPath(id)} class:list={['pin pin-active group', `pin-${side}`]} style={style}>
+              <span class="pin-label">
+                <span class="block font-display text-lg leading-tight font-bold group-hover:underline sm:text-2xl">
+                  {data.name}
+                </span>
+                <span class="block text-xs leading-tight sm:text-sm">
+                  {fill(texts.map.distance, { km: formatNumber(data.distance) })}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>

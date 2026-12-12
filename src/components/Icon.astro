@@ -1,0 +1,54 @@
+---
+import {
+  BriefcaseBusiness,
+  CalendarCheck,
+  CalendarDays,
+  Clock,
+  CodeXml,
+  GraduationCap,
+  Library,
+  Lightbulb,
+  Megaphone,
+  Newspaper,
+  Rocket,
+  School,
+  Smartphone,
+  Target,
+  Trophy,
+} from '@lucide/astro';
+import type { GUIDE_ICONS, NEWS_ICONS, RESOURCE_ICONS } from '../lib/catalog.ts';
+
+type Name =
+  | (typeof NEWS_ICONS)[number]
+  | (typeof GUIDE_ICONS)[number]
+  | (typeof RESOURCE_ICONS)[number];
+
+interface Props {
+  name: Name;
+  size?: number;
+  class?: string | undefined;
+}
+
+const icons = {
+  news: Newspaper,
+  trophy: Trophy,
+  app: Smartphone,
+  notice: Megaphone,
+  calendar: CalendarDays,
+  start: Rocket,
+  grades: Target,
+  attendance: CalendarCheck,
+  hours: Clock,
+  internship: BriefcaseBusiness,
+  thesis: GraduationCap,
+  tips: Lightbulb,
+  school: School,
+  library: Library,
+  code: CodeXml,
+} satisfies Record<Name, typeof Newspaper>;
+
+const { name, size = 24, class: className } = Astro.props;
+const Drawing = icons[name];
+---
+
+<Drawing size={size} stroke-width={1.75} class={className ?? ''} aria-hidden="true" />

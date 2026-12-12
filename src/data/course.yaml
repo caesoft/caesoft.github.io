@@ -1,0 +1,46 @@
+# Facts about the course, taken from its official project (PPC 2025). Page numbers are in the comments.
+# Keep this file and curriculum.yaml in step: a test checks that the sums match.
+source:
+  name: PPC 2025
+  url: https://ccnt.uepa.br/wp-content/uploads/2026/03/PPC-2025-20250917-Presencial.pdf
+appliesFrom: 2026 # p. 26: applies to students admitted from this year on
+
+semesters: { minimum: 8, maximum: 12 } # p. 9
+
+classHours: # class hours of 50 minutes, p. 38
+  total: 3840
+  subjects: 3240
+  complementary: 480
+  thesis: 120
+  extension: 400
+  distance: 1115
+
+clockHours: # hours of 60 minutes, p. 38
+  total: 3200
+  complementary: 400
+
+grading: # p. 85 and 86
+  directApproval: 8
+  finalExamFrom: 4
+  finalApproval: 6
+  minimumAttendance: 75
+
+# Rules for students admitted before appliesFrom
+previousCurriculum:
+  complementaryClassHours: 600
+  complementaryClockHours: 500
+  source:
+    name: Resolução 001/2024 do Colegiado do Curso
+    url: https://drive.google.com/file/d/1fxje6407EnBsab_yC0YJ0zx9ou6BMXMM/view
+
+admission:
+  year: 2027
+  source:
+    name: Edital 130/2026 da UEPA
+    url: https://prosel.uepa.br/wp-content/uploads/edital1302026.pdf
+  site: https://prosel.uepa.br
+  registrationClosedOn: 2026-10-13
+
+facultySource:
+  name: SIGAA
+  url: https://sigaa.uepa.br/sigaa/public/departamento/professores.jsf?id=859

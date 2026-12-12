@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { texts } from '../i18n/index.ts';
+import { getCampuses } from '../lib/content.ts';
+import { site } from '../lib/data.ts';
+import { ogImagePath } from '../lib/og.ts';
+import { ROUTES } from '../lib/routes.ts';
+import { breadcrumbs, organization, website } from '../lib/schema.ts';
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  /** Pages between the home and this one, then this one. Leave out on the home page. */
+  crumbs?: { name: string; path: string }[];
+  graph?: Record<string, unknown>[];
+  type?: 'website' | 'article';
+}
+
+const { path, title, description, crumbs = [], graph = [], type = 'website' } = Astro.props;
+const origin = Astro.site as URL;
+const absolute = (target: string) => new URL(target, origin).href;
+const pageTitle = title.includes(site.name)
+  ? title
+  : `${title} | ${site.name} ${site.university.shortName}`;
+const cities = (await getCampuses()).map(({ data }) => data.name);
+const jsonLd = [
+  organization(origin, cities),
+  website(origin),
+  ...(crumbs.length > 0
+    ? [breadcrumbs(origin, [{ name: texts.nav.home, path: ROUTES.home }, ...crumbs])]
+    : []),
+  ...graph,
+];
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(path)} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(path)} />
+    <meta property="og:locale" content={site.locale.replace('-', '_')} />
+    <meta property="og:image" content={absolute(ogImagePath(path))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0c091f" />
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${texts.news.title}, ${site.name}`} href="/rss.xml" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <JsonLd graph={jsonLd} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#content"
+      class="sr-only z-30 bg-ice px-4 py-3 text-night focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      {texts.nav.skip}
+    </a>
+    <Header path={path} />
+    <main id="content" class="flex-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

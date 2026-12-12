@@ -1,0 +1,51 @@
+---
+import { fill, texts } from '../i18n/index.ts';
+import { site } from '../lib/data.ts';
+
+interface Props {
+  name: string;
+  number: string;
+  address: string;
+}
+const { name, number, address } = Astro.props;
+const t = texts.campuses;
+// The name of the place finds the right spot. Some addresses are descriptions that confuse the search.
+const query = encodeURIComponent(
+  `${site.university.shortName} ${site.university.name} ${number} ${name}`,
+);
+const embed = `https://www.google.com/maps?q=${query}&hl=${site.locale}&output=embed`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
+---
+
+<campus-map data-embed={embed} data-title={fill(t.mapTitle, { name })} class="panel block p-6 sm:p-8">
+  <h2 class="text-heading">{t.directionsTitle}</h2>
+  <address class="mt-3 not-italic">{address}</address>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <a href={directions} class="button">{t.directions}</a>
+    <button type="button" class="button">{t.showMap}</button>
+  </div>
+  <p class="mt-4 text-sm text-soft">{t.mapNote}</p>
+</campus-map>
+
+<script>
+  customElements.define(
+    'campus-map',
+    class extends HTMLElement {
+      connectedCallback() {
+        this.querySelector('button')?.addEventListener('click', () => this.showMap(), {
+          once: true,
+        });
+      }
+
+      showMap() {
+        const frame = document.createElement('iframe');
+        frame.src = this.dataset.embed ?? '';
+        frame.title = this.dataset.title ?? '';
+        frame.className = 'mt-6 h-96 w-full';
+        frame.referrerPolicy = 'no-referrer-when-downgrade';
+        this.querySelector('button')?.remove();
+        this.append(frame);
+      }
+    },
+  );
+</script>

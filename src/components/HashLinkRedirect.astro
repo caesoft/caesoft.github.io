@@ -1,0 +1,6 @@
+<script>
+  import { HASH_LINKS } from '../lib/routes.ts';
+
+  const target = HASH_LINKS[location.hash];
+  if (target) location.replace(target);
+</script>
