@@ -1,6 +1,8 @@
 name: Roberta Letícia
 order: 2
-role: Vice-presidência
-description: Divide a liderança com a presidência em reuniões e eventos.
+role: { pt: Vice-presidência, en: Vice president }
+description:
+  pt: Divide a liderança com a presidência em reuniões e eventos.
+  en: Shares the leadership with the president in meetings and events.
 photo: ./roberta-leticia.jpg
 linkedin: https://www.linkedin.com/in/roberta-sousa-713b16392

@@ -1,10 +1,15 @@
 ---
-import { texts } from '../i18n/index.ts';
-import { ROUTES } from '../lib/routes.ts';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { type LocalizedPath, ROUTES } from '../i18n/routes.ts';
 
 interface Props {
-  path: string;
+  locale: Locale;
+  page: LocalizedPath;
 }
+
+const { locale, page } = Astro.props;
+const texts = useTexts(locale);
 const items = [
   [texts.course.overview, ROUTES.course],
   [texts.nav.curriculum, ROUTES.curriculum],
@@ -18,8 +23,8 @@ const items = [
       items.map(([label, href]) => (
         <li>
           <a
-            href={href}
-            aria-current={Astro.props.path === href ? 'page' : undefined}
+            href={href[locale]}
+            aria-current={page === href ? 'page' : undefined}
             class="-mb-px block border-b-4 border-transparent py-3 hover:border-lilac aria-[current=page]:border-green"
           >
             {label}

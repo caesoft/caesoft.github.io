@@ -1,15 +1,18 @@
 # Facts shared by many pages. Edit them here and the whole site follows.
 url: https://caesoft.github.io
-locale: pt-BR
 timeZone: America/Belem
 
 name: CAESoft
-fullName: Centro Acadêmico de Engenharia de Software da UEPA
-definition: Centro acadêmico que representa os estudantes de Engenharia de Software da Universidade do Estado do Pará em Ananindeua, Castanhal, Parauapebas e Redenção.
-boardTerm: Gestão 2026
+fullName:
+  pt: Centro Acadêmico de Engenharia de Software da UEPA
+  en: Software Engineering Student Union at UEPA
+definition:
+  pt: Centro acadêmico que representa os estudantes de Engenharia de Software da Universidade do Estado do Pará em Ananindeua, Castanhal, Parauapebas e Redenção.
+  en: Student union that represents the Software Engineering students of the State University of Pará, Brazil, in Ananindeua, Castanhal, Parauapebas and Redenção.
+boardTerm: { pt: Gestão 2026, en: 2026 term }
 
 university:
-  name: Universidade do Estado do Pará
+  name: { pt: Universidade do Estado do Pará, en: State University of Pará }
   shortName: UEPA
   url: https://www.uepa.br
 
@@ -31,6 +34,10 @@ credits:
   - { name: Jorge Hermes, url: https://www.jhermesn.dev }
   - { name: Marcello Santos, url: https://github.com/marcellosant }
   - { name: Valdemiro Facundo, url: https://github.com/valdemirofacundo }
+  - { name: Thaylan Fonseca, url: https://github.com/thaylanbf1 }
 
 # Token from Google Search Console ("HTML tag" option).
 googleSiteVerification: ""
+
+# Public key that proves to IndexNow that we own the address. Any 32 hexadecimal digits will do.
+indexNowKey: 3af52db5d7210ac22244a44ac0d8c22d

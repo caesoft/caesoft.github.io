@@ -6,19 +6,19 @@ import rawCurriculum from '../data/curriculum.yaml?raw';
 import rawResources from '../data/resources.yaml?raw';
 import rawSite from '../data/site.yaml?raw';
 import { RESOURCE_ICONS } from './catalog.ts';
+import { localized } from './localized.ts';
 
 const link = z.strictObject({ name: z.string(), url: z.url() });
 const hours = z.int().nonnegative();
 
 const siteSchema = z.strictObject({
   url: z.url(),
-  locale: z.string(),
   timeZone: z.string(),
   name: z.string(),
-  fullName: z.string(),
-  definition: z.string(),
-  boardTerm: z.string(),
-  university: z.strictObject({ name: z.string(), shortName: z.string(), url: z.url() }),
+  fullName: localized,
+  definition: localized,
+  boardTerm: localized,
+  university: z.strictObject({ name: localized, shortName: z.string(), url: z.url() }),
   email: z.email(),
   phone: z.strictObject({ link: z.string().regex(/^\+\d{8,15}$/), label: z.string() }),
   address: z.strictObject({
@@ -31,6 +31,7 @@ const siteSchema = z.strictObject({
   links: z.strictObject({ instagram: z.url(), linkedin: z.url(), github: z.url() }),
   credits: z.array(link),
   googleSiteVerification: z.string(),
+  indexNowKey: z.string().regex(/^[\da-f]{32}$/),
 });
 
 const courseSchema = z.strictObject({
@@ -67,7 +68,7 @@ const courseSchema = z.strictObject({
 });
 
 const subjectSchema = z.strictObject({
-  name: z.string(),
+  name: localized,
   hours,
   distance: hours,
   kind: z.enum(['subject', 'extension', 'thesis']).default('subject'),
@@ -75,16 +76,22 @@ const subjectSchema = z.strictObject({
 
 const curriculumSchema = z.strictObject({
   semesters: z.array(z.array(subjectSchema)),
-  electives: z.strictObject({ hours, names: z.array(z.string()) }),
+  electives: z.strictObject({ hours, names: z.array(localized) }),
 });
 
-const activitiesSchema = z.array(z.strictObject({ name: z.string(), each: hours, total: hours }));
+const activitiesSchema = z.array(z.strictObject({ name: localized, each: hours, total: hours }));
 
 const resourcesSchema = z.array(
   z.strictObject({
-    title: z.string(),
-    icon: z.enum(RESOURCE_ICONS),
-    items: z.array(link.extend({ text: z.string() })),
+    title: localized,
+    items: z.array(
+      z.strictObject({
+        name: localized,
+        url: z.url(),
+        icon: z.enum(RESOURCE_ICONS),
+        text: localized,
+      }),
+    ),
   }),
 );
 

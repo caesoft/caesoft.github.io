@@ -1,0 +1,10 @@
+name: Ananindeua
+number: Campus XXII
+order: 1
+distance: 20
+position: [-48.384, -1.334]
+address: Avenida Independência, S/N, ao lado da Usina da Paz do Icuí
+postalCode: 67125-118
+email: campusananindeua@uepa.br
+headquarters: true
+admission: { seats: 30, reserved: 1, shift: morning, regime: regular, startSemester: 2 }

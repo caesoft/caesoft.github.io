@@ -1,6 +1,8 @@
 name: Lucas Rego
 order: 1
-role: Presidência
-description: Representa os estudantes em reuniões e eventos e coordena as atividades do centro acadêmico.
+role: { pt: Presidência, en: President }
+description:
+  pt: Representa os estudantes em reuniões e eventos e coordena as atividades do centro acadêmico.
+  en: Represents students in meetings and events and coordinates the student union.
 photo: ./lucas-rego.jpg
 linkedin: https://www.linkedin.com/in/lucas-rego-conduru-649a5a364/

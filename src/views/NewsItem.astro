@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import { type CollectionEntry, getEntry, render } from 'astro:content';
+import Icon from '../components/Icon.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { newsPath, ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { NEWS_COLORS } from '../lib/catalog.ts';
+import { getText } from '../lib/content.ts';
+import { formatMonth } from '../lib/format.ts';
+import { ogImagePath } from '../lib/og.ts';
+import { newsSchema } from '../lib/schema.ts';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'news'>;
+}
+
+const { locale, entry } = Astro.props;
+const { month, campus, source, cover, icon } = entry.data;
+const texts = useTexts(locale);
+const text = await getText('newsTexts', entry.id, locale);
+const { title, summary } = text.data;
+const campusName = campus ? (await getEntry(campus)).data.name : texts.news.allCampuses;
+const { Content } = await render(text);
+const origin = Astro.site as URL;
+const paths = newsPath(entry.id);
+const path = paths[locale];
+const image = new URL(cover?.src.src ?? ogImagePath(path), origin).href;
+---
+
+<Base
+  locale={locale}
+  paths={paths}
+  title={title}
+  description={summary}
+  type="article"
+  crumbs={[
+    { name: texts.nav.news, path: ROUTES.news[locale] },
+    { name: title, path },
+  ]}
+  graph={[newsSchema(origin, locale, entry, text.data, image)]}
+>
+  <article>
+    <header class="wrap grid items-center gap-x-12 gap-y-8 py-[clamp(2rem,5vw,4rem)] lg:grid-cols-2">
+      <div>
+        <h1 class="text-display">{title}</h1>
+        <p class="mt-5 text-lg text-soft">{summary}</p>
+        <p class="mt-6 flex items-center gap-4">
+          <span class:list={['grid size-14 shrink-0 place-items-center rounded-(--radius-tag)', NEWS_COLORS[icon]]}>
+            <Icon name={icon} size={30} />
+          </span>
+          <span>
+            <time datetime={month} class="block first-letter:uppercase">{formatMonth(month, locale)}</time>
+            {campusName}
+          </span>
+        </p>
+      </div>
+      {
+        cover ? (
+          <figure>
+            <Image
+              src={cover.src}
+              alt={cover.alt[locale]}
+              widths={[480, 720, 1100]}
+              sizes="(width >= 64rem) 34rem, 92vw"
+              loading="eager"
+              fetchpriority="high"
+              class="max-h-[34rem] w-full rounded-(--radius-panel) object-cover"
+            />
+            {cover.credit && (
+              <figcaption class="mt-2 text-sm text-soft">{fill(texts.news.photo, { credit: cover.credit })}</figcaption>
+            )}
+          </figure>
+        ) : (
+          <div class:list={['flex aspect-3/2 items-center justify-center rounded-(--radius-panel)', NEWS_COLORS[icon]]}>
+            <Icon name={icon} size={160} />
+          </div>
+        )
+      }
+    </header>
+    <div class="wrap pb-[clamp(3rem,6vw,5.5rem)]">
+      <div class="prose"><Content /></div>
+      {
+        source && (
+          <p class="mt-10 text-sm text-soft">
+            {texts.news.source} <a href={source.url} class="link">{source.name}</a>.
+          </p>
+        )
+      }
+    </div>
+  </article>
+</Base>

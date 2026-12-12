@@ -10,6 +10,7 @@ export default defineConfig({
   site: url,
   trailingSlash: 'never',
   build: { format: 'file' },
+  i18n: { defaultLocale: 'pt', locales: ['pt', 'en'] },
   redirects: { '/loja': '/' },
   integrations: [sitemap({ filter: (page) => !page.endsWith('/404') })],
   vite: { plugins: [tailwindcss()] },

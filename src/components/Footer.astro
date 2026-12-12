@@ -1,30 +1,36 @@
 ---
 import Gear from '../assets/brand/symbol.svg';
-import { fill, texts } from '../i18n/index.ts';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES, RSS } from '../i18n/routes.ts';
 import { site } from '../lib/data.ts';
-import { ROUTES } from '../lib/routes.ts';
 
-const { nav, footer } = texts;
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { nav, footer } = useTexts(locale);
 const groups = [
   {
     title: footer.study,
     items: [
-      [nav.course, ROUTES.course],
-      [nav.curriculum, ROUTES.curriculum],
-      [nav.faculty, ROUTES.faculty],
-      [nav.campuses, ROUTES.campuses],
-      [nav.guide, ROUTES.guide],
-      [nav.resources, ROUTES.resources],
+      [nav.course, ROUTES.course[locale]],
+      [nav.curriculum, ROUTES.curriculum[locale]],
+      [nav.faculty, ROUTES.faculty[locale]],
+      [nav.campuses, ROUTES.campuses[locale]],
+      [nav.guide, ROUTES.guide[locale]],
+      [nav.resources, ROUTES.resources[locale]],
     ],
   },
   {
     title: footer.center,
     items: [
-      [nav.about, ROUTES.about],
-      [nav.board, ROUTES.board],
-      [nav.events, ROUTES.events],
-      [nav.news, ROUTES.news],
-      [nav.partners, ROUTES.partners],
+      [nav.about, ROUTES.about[locale]],
+      [nav.board, ROUTES.board[locale]],
+      [nav.events, ROUTES.events[locale]],
+      [nav.news, ROUTES.news[locale]],
+      [nav.partners, ROUTES.partners[locale]],
     ],
   },
   {
@@ -33,7 +39,7 @@ const groups = [
       ['Instagram', site.links.instagram],
       ['LinkedIn', site.links.linkedin],
       ['GitHub', site.links.github],
-      [nav.rss, '/rss.xml'],
+      [nav.rss, RSS[locale]],
     ],
   },
 ] as const;
@@ -43,7 +49,7 @@ const groups = [
   <div class="wrap grid gap-12 py-14 lg:grid-cols-[18rem_1fr]">
     <div>
       <Gear width={120} height={60} class="text-lilac" aria-hidden="true" />
-      <p class="mt-5 text-soft">{site.fullName}</p>
+      <p class="mt-5 text-soft">{site.fullName[locale]}</p>
       <address class="mt-4 text-[0.9375rem] not-italic">
         <a href={`mailto:${site.email}`} class="link inline-block py-1">{site.email}</a><br />
         <a href={`tel:${site.phone.link}`} class="link inline-block py-1">{site.phone.label}</a>
@@ -70,7 +76,7 @@ const groups = [
   </div>
   <div class="wrap pb-10 text-sm text-soft">
     <div class="grid gap-2 border-t border-line pt-6">
-      <p>{fill(footer.disclaimer, { university: site.university.name })}</p>
+      <p>{fill(footer.disclaimer, { university: site.university.name[locale] })}</p>
       <p>
         {footer.credits}{' '}
         {
@@ -83,8 +89,8 @@ const groups = [
         }. {footer.license}
       </p>
       <p>
-        <a href={ROUTES.privacy} class="mr-5 inline-block py-1 underline hover:text-ice">{nav.privacy}</a>
-        <a href={ROUTES.terms} class="inline-block py-1 underline hover:text-ice">{nav.terms}</a>
+        <a href={ROUTES.privacy[locale]} class="mr-5 inline-block py-1 underline hover:text-ice">{nav.privacy}</a>
+        <a href={ROUTES.terms[locale]} class="inline-block py-1 underline hover:text-ice">{nav.terms}</a>
       </p>
     </div>
   </div>

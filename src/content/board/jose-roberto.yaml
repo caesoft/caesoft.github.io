@@ -1,6 +1,8 @@
 name: José Roberto
 order: 4
-role: Secretaria
-description: Organiza documentos, reuniões e eventos.
+role: { pt: Secretaria, en: Secretary }
+description:
+  pt: Organiza documentos, reuniões e eventos.
+  en: Organizes documents, meetings and events.
 photo: ./jose-roberto.jpg
 linkedin: https://www.linkedin.com/in/jos%C3%A9-roberto-80b02a383/

@@ -1,0 +1,9 @@
+name: Redenção
+number: Campus XV
+order: 4
+distance: 1050
+position: [-50.198, -8.069]
+address: Rua Mato Grosso, 137, Setor Alto Paraná
+postalCode: 68550-000
+email: campusredencao@uepa.br
+admission: { seats: 30, reserved: 1, shift: afternoon, regime: regular, startSemester: 1 }

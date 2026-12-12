@@ -1,17 +1,20 @@
 ---
-import { fill, texts } from '../i18n/index.ts';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { campusPath } from '../i18n/routes.ts';
 import { getCampuses } from '../lib/content.ts';
 import { formatNumber } from '../lib/format.ts';
 import { labelSide, locate, regionMap } from '../lib/region.ts';
-import { campusPath } from '../lib/routes.ts';
 
 interface Props {
+  locale: Locale;
   /** Highlights one campus. Leave out to show all of them as links. */
   active?: string;
   class?: string;
 }
 
-const { active, class: className } = Astro.props;
+const { locale, active, class: className } = Astro.props;
+const t = useTexts(locale).map;
 const campuses = await getCampuses();
 const pins = campuses.map(({ id, data }) => {
   const others = campuses
@@ -32,16 +35,16 @@ const pins = campuses.map(({ id, data }) => {
         <span class:list={['pin', id === active ? 'pin-active' : 'pin-quiet']} style={style} aria-hidden="true" />
       ))
     ) : (
-      <ul aria-label={texts.map.label}>
+      <ul aria-label={t.label}>
         {pins.map(({ id, data, side, style }) => (
           <li>
-            <a href={campusPath(id)} class:list={['pin pin-active group', `pin-${side}`]} style={style}>
+            <a href={campusPath(id)[locale]} class:list={['pin pin-active group', `pin-${side}`]} style={style}>
               <span class="pin-label">
                 <span class="block font-display text-lg leading-tight font-bold group-hover:underline sm:text-2xl">
                   {data.name}
                 </span>
                 <span class="block text-xs leading-tight sm:text-sm">
-                  {fill(texts.map.distance, { km: formatNumber(data.distance) })}
+                  {fill(t.distance, { km: formatNumber(data.distance, locale) })}
                 </span>
               </span>
             </a>

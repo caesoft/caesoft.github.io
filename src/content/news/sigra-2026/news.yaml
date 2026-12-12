@@ -1,0 +1,9 @@
+published: 2026-12-12
+month: 2026-08
+campus: ananindeua
+icon: app
+cover:
+  src: ./cover.jpg
+  alt:
+    pt: Tela de entrada do SIGRA, com os perfis de administrador, aluno, professor e técnico
+    en: SIGRA login screen, with administrator, student, professor and staff profiles

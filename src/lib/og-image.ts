@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import satori from 'satori';
 import sharp from 'sharp';
 import symbol from '../assets/brand/symbol.svg?raw';
+import { site } from './data.ts';
 
 interface OgImage {
   title: string;
@@ -71,7 +72,7 @@ export async function renderOgImage({ title, detail }: OgImage): Promise<Uint8Ar
           ...(detail ? [box({ marginTop: 28, fontSize: 32, color: '#B0A5FF' }, detail)] : []),
         ]),
         box({ alignItems: 'center', justifyContent: 'space-between' }, [
-          box({ fontSize: 28, color: '#BDB9D6' }, new URL(import.meta.env.SITE).host),
+          box({ fontSize: 28, color: '#BDB9D6' }, new URL(site.url).host),
           box({ background: '#593EFF', padding: '26px 40px', borderRadius: '0 32px 32px 32px' }, [
             symbolImage('#ECF2F9', 220),
           ]),

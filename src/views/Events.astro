@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { CalendarDays, CalendarHeart, MapPin } from '@lucide/astro';
+import ActionCard from '../components/ActionCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { eventPath, ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { getEvents, getPhotos, getText } from '../lib/content.ts';
+import { formatEventDate } from '../lib/format.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const texts = useTexts(locale);
+const t = texts.events;
+const events = await Promise.all(
+  (await getEvents()).map(async (event) => ({
+    ...event,
+    title: (await getText('eventTexts', event.id, locale)).data.title,
+  })),
+);
+const photos = await getPhotos();
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.events}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: texts.nav.events, path: ROUTES.events[locale] }]}
+>
+  <PageHeader icon={CalendarHeart} title={t.title} lead={t.lead} />
+  <section class="wrap">
+    <h2 class="sr-only">{t.listTitle}</h2>
+    <ul>
+      {
+        events.map(({ id, data, title }) => (
+          <li class="panel relative grid gap-x-10 gap-y-6 p-6 sm:p-8 md:grid-cols-2">
+            <Image
+              src={data.cover.src}
+              alt=""
+              widths={[480, 720, 886]}
+              sizes="(width >= 48rem) 33rem, 88vw"
+              loading="eager"
+              class="aspect-3/2 w-full rounded-(--radius-tag) object-cover"
+            />
+            <div class="self-center">
+              <h3 class="text-title">
+                <a href={eventPath(id)[locale]} class="after:absolute after:inset-0 hover:text-green">{title}</a>
+              </h3>
+              <p class="mt-4 flex items-center gap-3"><CalendarDays size={24} class="shrink-0 text-green" aria-hidden="true" />{formatEventDate(data.start, locale)}</p>
+              <p class="mt-2 flex items-center gap-3"><MapPin size={24} class="shrink-0 text-green" aria-hidden="true" />{data.venue.name}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="section wrap">
+    <h2 class="text-title">{t.photosTitle}</h2>
+    <ul class="mt-8 grid auto-rows-[20rem] gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+      {
+        photos.map((photo) => (
+          <ActionCard locale={locale} photo={photo} sizes="(width >= 64rem) 23rem, (width >= 40rem) 45vw, 92vw" />
+        ))
+      }
+    </ul>
+  </section>
+</Base>

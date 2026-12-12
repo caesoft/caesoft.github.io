@@ -1,0 +1,96 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import { CalendarDays, Mail, Repeat, Sun, Sunset, Users } from '@lucide/astro';
+import Directions from '../components/Directions.astro';
+import RegionMap from '../components/RegionMap.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { campusPath, ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { fullAddress, getText } from '../lib/content.ts';
+import { course, site } from '../lib/data.ts';
+import { campusSchema } from '../lib/schema.ts';
+
+interface Props {
+  locale: Locale;
+  campus: CollectionEntry<'campuses'>;
+}
+
+const { locale, campus } = Astro.props;
+const texts = useTexts(locale);
+const { name, number, email, admission, headquarters } = campus.data;
+const { Content } = await render(await getText('campusTexts', campus.id, locale));
+const t = texts.campuses;
+const paths = campusPath(campus.id);
+const path = paths[locale];
+const facts = admission
+  ? [
+      { Drawing: Users, label: fill(texts.course.seats, { seats: admission.seats }) },
+      { Drawing: admission.shift === 'morning' ? Sun : Sunset, label: t.shifts[admission.shift] },
+      { Drawing: Repeat, label: t.regimes[admission.regime] },
+      { Drawing: CalendarDays, label: fill(t.start, { semester: admission.startSemester }) },
+    ]
+  : [];
+---
+
+<Base
+  locale={locale}
+  locale={locale}
+  paths={paths}
+  title={fill(t.campusMetaTitle, { name })}
+  description={fill(t.campusMetaDescription, { name, number })}
+  crumbs={[
+    { name: texts.nav.campuses, path: ROUTES.campuses[locale] },
+    { name, path },
+  ]}
+  graph={[campusSchema(Astro.site as URL, locale, campus)]}
+>
+  <header class="wrap grid items-center gap-x-12 gap-y-8 py-[clamp(2.5rem,5vw,4.5rem)] sm:grid-cols-[1fr_16rem] lg:grid-cols-[1fr_24rem]">
+    <div>
+      <h1 class="text-display">{name}</h1>
+      <p class="mt-5 text-xl text-soft">{fill(t.campusLead, { number })}</p>
+      <p class="mt-5">
+        <a href={`mailto:${email}`} class="link inline-flex items-center gap-2 py-1"><Mail size={22} aria-hidden="true" />{email}</a>
+      </p>
+    </div>
+    <RegionMap locale={locale} active={campus.id} class="w-full max-w-64 lg:max-w-none" />
+  </header>
+
+  {
+    facts.length > 0 && (
+      <div class="bg-panel">
+        <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
+          {facts.map(({ Drawing, label }) => (
+            <li class="flex items-center gap-4">
+              <Drawing size={36} stroke-width={1.75} class="shrink-0 text-green" aria-hidden="true" />
+              <span class="text-heading font-display font-[650]">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <div class="section wrap grid items-start gap-x-16 gap-y-12 lg:grid-cols-2">
+    <div>
+      <div class="prose"><Content /></div>
+      <p class="mt-8 text-sm text-soft">
+        {t.sources} <a href={course.source.url} class="link">{course.source.name}</a>, <a href={course.admission.source.url} class="link">{course.admission.source.name}</a>.
+      </p>
+    </div>
+    <div class="grid gap-6">
+      <Directions locale={locale} name={name} number={number} address={fullAddress(campus)} />
+      {
+        !headquarters && (
+          <section class="rounded-(--radius-panel) bg-indigo p-6 sm:p-8">
+            <h2 class="text-title">{t.representTitle}</h2>
+            <p class="mt-3">{fill(t.representText, { name })}</p>
+            <a href={site.links.instagram} class="button button-main mt-6">
+              {texts.nav.contact}
+            </a>
+          </section>
+        )
+      }
+    </div>
+  </div>
+</Base>

@@ -1,6 +1,8 @@
 name: UEPA Comunidade Acadêmica
 order: 4
-category: Comunidade
-description: Servidor extraoficial da UEPA no Discord.
+category: community
+description:
+  pt: Servidor extraoficial da UEPA no Discord.
+  en: Unofficial UEPA server on Discord.
 logo: ./uepa-comunidade-academica.jpg
 url: https://discord.gg/2cShkQTXYk

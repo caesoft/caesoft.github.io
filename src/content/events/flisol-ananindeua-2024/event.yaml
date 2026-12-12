@@ -1,0 +1,11 @@
+start: 2024-04-27T09:00:00-03:00
+end: 2024-04-27T17:00:00-03:00
+campus: ananindeua
+venue: { name: UNAMA Ananindeua, address: "Rodovia BR-316, km 3", city: Ananindeua }
+organizers: [CAESoft, IFPA Campus Ananindeua, UNAMA Ananindeua]
+url: https://www.even3.com.br/flisol-ananindeua-2024-449155/
+cover:
+  src: ../../photos/flisol-2024.jpg
+  alt:
+    pt: Público do FLISOL Ananindeua no auditório da UNAMA
+    en: FLISOL Ananindeua audience in the UNAMA auditorium

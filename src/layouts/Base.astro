@@ -4,15 +4,17 @@ import displayFont from '@fontsource-variable/sora/files/sora-latin-wght-normal.
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { texts } from '../i18n/index.ts';
+import { useTexts } from '../i18n/index.ts';
+import { HTML_LANG, LOCALES, type Locale } from '../i18n/locales.ts';
+import { type LocalizedPath, ROUTES, RSS } from '../i18n/routes.ts';
 import { getCampuses } from '../lib/content.ts';
 import { site } from '../lib/data.ts';
 import { ogImagePath } from '../lib/og.ts';
-import { ROUTES } from '../lib/routes.ts';
 import { breadcrumbs, organization, website } from '../lib/schema.ts';
 
 interface Props {
-  path: string;
+  locale: Locale;
+  paths: LocalizedPath;
   title: string;
   description: string;
   /** Pages between the home and this one, then this one. Leave out on the home page. */
@@ -21,7 +23,17 @@ interface Props {
   type?: 'website' | 'article';
 }
 
-const { path, title, description, crumbs = [], graph = [], type = 'website' } = Astro.props;
+const {
+  locale,
+  paths,
+  title,
+  description,
+  crumbs = [],
+  graph = [],
+  type = 'website',
+} = Astro.props;
+const texts = useTexts(locale);
+const path = paths[locale];
 const origin = Astro.site as URL;
 const absolute = (target: string) => new URL(target, origin).href;
 const pageTitle = title.includes(site.name)
@@ -29,29 +41,31 @@ const pageTitle = title.includes(site.name)
   : `${title} | ${site.name} ${site.university.shortName}`;
 const cities = (await getCampuses()).map(({ data }) => data.name);
 const jsonLd = [
-  organization(origin, cities),
-  website(origin),
+  organization(origin, locale, cities),
+  website(origin, locale),
   ...(crumbs.length > 0
-    ? [breadcrumbs(origin, [{ name: texts.nav.home, path: ROUTES.home }, ...crumbs])]
+    ? [breadcrumbs(origin, [{ name: texts.nav.home, path: ROUTES.home[locale] }, ...crumbs])]
     : []),
   ...graph,
 ];
 ---
 
 <!doctype html>
-<html lang={site.locale}>
+<html lang={HTML_LANG[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={absolute(path)} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={absolute(paths[l])} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(paths.pt)} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={absolute(path)} />
-    <meta property="og:locale" content={site.locale.replace('-', '_')} />
+    <meta property="og:locale" content={HTML_LANG[locale].replace('-', '_')} />
     <meta property="og:image" content={absolute(ogImagePath(path))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -60,7 +74,7 @@ const jsonLd = [
     {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title={`${texts.news.title}, ${site.name}`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${texts.news.title}, ${site.name}`} href={RSS[locale]} />
     <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
     <JsonLd graph={jsonLd} />
   </head>
@@ -71,8 +85,8 @@ const jsonLd = [
     >
       {texts.nav.skip}
     </a>
-    <Header path={path} />
+    <Header locale={locale} paths={paths} />
     <main id="content" class="flex-1"><slot /></main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

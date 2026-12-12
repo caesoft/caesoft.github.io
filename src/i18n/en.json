@@ -1,0 +1,259 @@
+{
+  "nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "home": "Home",
+    "logo": "CAESoft, home page",
+    "course": "Course",
+    "curriculum": "Curriculum",
+    "faculty": "Faculty",
+    "campuses": "Campuses",
+    "guide": "Freshman Guide",
+    "resources": "Resources",
+    "about": "About",
+    "board": "Board",
+    "events": "Events",
+    "news": "News",
+    "partners": "Partners",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "rss": "News by RSS",
+    "contact": "Message us",
+    "switch": "Português"
+  },
+  "home": {
+    "metaTitle": "CAESoft, Software Engineering Student Union at UEPA, Brazil",
+    "metaDescription": "CAESoft represents the Software Engineering students of UEPA in Ananindeua, Castanhal, Parauapebas and Redenção. See the curriculum, grades and freshman guide.",
+    "title": "Four campuses, one voice.",
+    "lead": "We are CAESoft, the Software Engineering student union at UEPA, in Brazil.",
+    "guide": "I'm a freshman",
+    "answersTitle": "Straight to the point",
+    "answers": {
+      "grade": "is the average to pass directly",
+      "hours": "extra class hours, for students admitted from {year} on",
+      "semesters": "semesters in the course",
+      "admission": "is the way in, the Brazilian national exam"
+    },
+    "admissionValue": "Enem",
+    "boardTitle": "Who runs it",
+    "boardLink": "Meet the board",
+    "joinTitle": "Come with us",
+    "joinText": "Students from any campus can take part.",
+    "eventsTitle": "What we do",
+    "eventsLink": "All events",
+    "newsTitle": "Our students make it happen",
+    "newsLink": "All news",
+    "resourcesTitle": "Everything you need",
+    "resourcesLink": "What each one is",
+    "partnersTitle": "Who we work with",
+    "partnersLink": "Meet the partners"
+  },
+  "map": {
+    "label": "Map of Pará with the campuses of the course",
+    "distance": "{km} km from Belém"
+  },
+  "course": {
+    "metaTitle": "Software Engineering at UEPA, Brazil",
+    "metaDescription": "In-person bachelor's degree at UEPA with {hours} class hours in {semesters} semesters. See the duration, what you learn, how to get in and the places per campus.",
+    "title": "Software Engineering",
+    "lead": "A public, free and in-person bachelor's degree in four cities of Pará, Brazil.",
+    "navLabel": "Course pages",
+    "overview": "Overview",
+    "credential": "Bachelor of Software Engineering",
+    "facts": {
+      "semesters": "semesters, with a limit of {maximum}",
+      "hours": "class hours, or {clock} hours",
+      "campuses": "campuses in Pará",
+      "extension": "class hours of projects with the community"
+    },
+    "splitTitle": "Course load",
+    "split": {
+      "subjects": "Subjects",
+      "complementary": "Extra hours",
+      "thesis": "Final project"
+    },
+    "classHours": "class hours",
+    "distance": "Up to {hours} class hours of the subjects may be taught remotely. The course was authorized by Resolution 3557/2020 of the University Council.",
+    "skillsTitle": "What you learn",
+    "skills": {
+      "design": "Understand a problem and design the solution",
+      "build": "Develop, test and maintain systems",
+      "manage": "Plan time, cost and scope",
+      "infrastructure": "Take care of networks, cloud and servers"
+    },
+    "admissionTitle": "How to get in",
+    "admissionSteps": {
+      "school": "Finish high school",
+      "exam": "Take Enem, the national exam",
+      "apply": "Apply on Prosel"
+    },
+    "admissionText": "Dates, documents and quotas are in the official notice, published on the",
+    "admissionSite": "Prosel site",
+    "seatsTitle": "Places in Prosel {year}",
+    "seats": "{seats} places",
+    "reserved": "plus {reserved} for people with disabilities",
+    "noSeats": "No places in this notice",
+    "admissionSource": "Applications closed on {date}."
+  },
+  "curriculum": {
+    "metaTitle": "Software Engineering curriculum at UEPA",
+    "metaDescription": "Every Software Engineering subject at UEPA, semester by semester, with class hours, plus {electives} electives.",
+    "title": "Curriculum",
+    "lead": "{semesters} semesters, from logic to the final project.",
+    "scope": "Applies to students admitted from {year} on. Earlier classes follow the curriculum of the year they were admitted and may ask to move to this one. Talk to the course coordination.",
+    "semester": "Semester {number}",
+    "hoursNote": "Each class hour has 50 minutes.",
+    "electivesTitle": "Electives",
+    "electivesLead": "In the 8th semester you choose two, of {hours} class hours each."
+  },
+  "faculty": {
+    "metaTitle": "Software Engineering faculty at UEPA",
+    "metaDescription": "The {count} professors of the department responsible for the Software Engineering course at UEPA, with their degrees and Lattes CVs.",
+    "title": "Faculty",
+    "lead": "{count} professors, {doctors} with a doctorate, for the four campuses.",
+    "lattes": "Lattes CV",
+    "lattesOf": "Lattes CV of {name}",
+    "source": "List of the Department of Computer Systems and Infrastructure on",
+    "checked": "checked in December 2026.",
+    "degrees": {
+      "doctorate": "Doctorate",
+      "master": "Master's degree",
+      "specialization": "Specialization"
+    }
+  },
+  "campuses": {
+    "metaTitle": "Campuses with Software Engineering at UEPA",
+    "metaDescription": "Software Engineering at UEPA in Ananindeua, Castanhal, Parauapebas and Redenção: address, contact, shift and places in each campus.",
+    "title": "Campuses",
+    "lead": "The same course, in four cities.",
+    "headquarters": "CAESoft headquarters",
+    "campusMetaTitle": "Software Engineering at UEPA in {name}",
+    "campusMetaDescription": "The Software Engineering course at UEPA in {name}, {number}: address, contact, shift, places, labs and how to reach the student union.",
+    "campusLead": "Software Engineering at UEPA {number}.",
+    "start": "Starts in semester {semester} of the year",
+    "sources": "Sources:",
+    "directionsTitle": "Getting there",
+    "directions": "Get directions",
+    "showMap": "Show map",
+    "mapNote": "The map is from Google and only loads if you click.",
+    "mapTitle": "Map of UEPA in {name}",
+    "representTitle": "Represent your class",
+    "representText": "CAESoft does not have a representative in {name} yet. It could be you.",
+    "shifts": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "full-day": "Full day"
+    },
+    "regimes": {
+      "modular": "Modular classes",
+      "regular": "Regular classes"
+    }
+  },
+  "guide": {
+    "metaTitle": "Freshman Guide to Software Engineering at UEPA",
+    "metaDescription": "Passing grade, final exam, absences, extra hours, internship, tutoring and final project: the guide for new Software Engineering students at UEPA.",
+    "title": "Freshman Guide",
+    "lead": "From enrollment to graduation, on the four campuses.",
+    "chapters": "Chapters",
+    "scale": {
+      "label": "From 0 to 4, you fail. From 4 to 8, you take the final exam. From 8 to 10, you pass directly.",
+      "fail": "Fail",
+      "exam": "Final exam",
+      "pass": "Pass directly"
+    },
+    "examTitle": "The grade you need in the final exam",
+    "examAverage": "Your average",
+    "examGrade": "Minimum grade",
+    "gradingScope": "The rule comes from the General Regulations of UEPA and applies to every class.",
+    "hoursCurrent": "Admitted from {year} on",
+    "hoursPrevious": "Admitted before {year}",
+    "classHours": "{hours} class hours",
+    "activitiesTitle": "How much each activity counts",
+    "activity": "Activity",
+    "limitEach": "Each",
+    "limitTotal": "Total",
+    "activitiesNote": "In hours of 60 minutes. The full list is in",
+    "activitiesCheck": "Confirm the rule of your class with the coordination.",
+    "more": "Any questions left? See the",
+    "moreLink": "resources for students"
+  },
+  "resources": {
+    "metaTitle": "Resources for students",
+    "metaDescription": "SIGAA, course project, extra hours, internship, books and research databases: the links Software Engineering students at UEPA need the most.",
+    "title": "Resources",
+    "lead": "The links you need the most, in one place."
+  },
+  "board": {
+    "metaTitle": "Board, {term}",
+    "metaDescription": "Who is on the CAESoft board in the {term} and what each person does in the Software Engineering student union at UEPA.",
+    "title": "Board",
+    "lead": "{term}.",
+    "photoOf": "Photo of {name}",
+    "linkedinOf": "{name} on LinkedIn"
+  },
+  "events": {
+    "metaTitle": "CAESoft events",
+    "metaDescription": "Events, career fairs and preparatory classes that CAESoft organized or supported, with photos and dates.",
+    "title": "Events",
+    "lead": "Meetups, fairs and classes.",
+    "listTitle": "Events",
+    "photosTitle": "Photos",
+    "date": "Date",
+    "place": "Place",
+    "organizers": "Organizers",
+    "page": "See the event page",
+    "kinds": {
+      "fair": "Career fair",
+      "class": "Preparatory classes",
+      "meetup": "Tech meetup"
+    },
+    "see": "See the event"
+  },
+  "news": {
+    "metaTitle": "News",
+    "metaDescription": "Achievements, notices and opportunities for Software Engineering students at UEPA, on the four campuses of the course.",
+    "title": "News",
+    "allCampuses": "All campuses",
+    "source": "With information from",
+    "photo": "Photo: {credit}",
+    "rssDescription": "Achievements, notices and opportunities for Software Engineering students at UEPA."
+  },
+  "partners": {
+    "metaTitle": "Partners",
+    "metaDescription": "The technology and education communities and groups that work with CAESoft, and how to propose a partnership with the student union at UEPA.",
+    "title": "Partners",
+    "lead": "Good people to meet.",
+    "joinTitle": "Want to be a partner?",
+    "joinText": "Tell us your idea.",
+    "joinLink": "Write to CAESoft",
+    "joinSubject": "Partnership with CAESoft",
+    "categories": {
+      "community": "Community",
+      "student-union": "Student union",
+      "education": "Education",
+      "news": "News"
+    }
+  },
+  "source": {
+    "label": "Source:",
+    "scope": "Applies to students admitted from {year} on."
+  },
+  "prose": {
+    "updated": "Updated on {date}"
+  },
+  "footer": {
+    "study": "Study here",
+    "center": "Student union",
+    "social": "Social media",
+    "disclaimer": "Site run by students. Not an official channel of the {university}.",
+    "credits": "Built by",
+    "license": "Code under the MIT license and texts under CC BY 4.0."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "metaDescription": "This address does not exist on the CAESoft site. See the paths that work.",
+    "lead": "These paths work:"
+  }
+}
