@@ -6,7 +6,7 @@
       "numberOfRuns": 3,
       "url": [
         "http://localhost:4332/",
-        "http://localhost:4332/curso",
+        "http://localhost:4332/en",
         "http://localhost:4332/guia-do-calouro",
         "http://localhost:4332/campi/castanhal",
         "http://localhost:4332/noticias/hackathon-senai-2026"

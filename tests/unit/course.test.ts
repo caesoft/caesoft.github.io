@@ -37,7 +37,9 @@ describe('curriculum', () => {
   });
 
   it('given subjects and electives, when compared, then no name repeats', () => {
-    const names = [...subjects.map(({ name }) => name), ...curriculum.electives.names];
+    const names = [...subjects.map(({ name }) => name), ...curriculum.electives.names].flatMap(
+      ({ pt, en }) => [`pt: ${pt}`, `en: ${en}`],
+    );
     expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([]);
   });
 });
