@@ -1,6 +1,8 @@
 name: AWS Student Builder Group UEPA
 order: 1
-category: Comunidade
-description: Grupo de estudantes da UEPA que aprende e ensina computação em nuvem.
+category: community
+description:
+  pt: Grupo de estudantes da UEPA que aprende e ensina computação em nuvem.
+  en: Group of UEPA students who learn and teach cloud computing.
 logo: ./aws-sbg-uepa.jpg
 url: https://aws-uepa.github.io

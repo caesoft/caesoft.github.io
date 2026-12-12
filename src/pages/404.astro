@@ -1,10 +1,11 @@
 ---
+import { SearchX } from '@lucide/astro';
 import PageHeader from '../components/PageHeader.astro';
-import { texts } from '../i18n/index.ts';
+import { useTexts } from '../i18n/index.ts';
+import { ROUTES } from '../i18n/routes.ts';
 import Base from '../layouts/Base.astro';
-import { ROUTES } from '../lib/routes.ts';
 
-const { nav, notFound } = texts;
+const { nav, notFound } = useTexts('pt');
 const links = [
   [nav.home, ROUTES.home],
   [nav.course, ROUTES.course],
@@ -14,10 +15,10 @@ const links = [
 ] as const;
 ---
 
-<Base path="/404" title={notFound.title} description={notFound.metaDescription}>
-  <PageHeader title={notFound.title} lead={notFound.lead}>
+<Base locale="pt" paths={{ pt: '/404', en: '/404' }} title={notFound.title} description={notFound.metaDescription}>
+  <PageHeader icon={SearchX} title={notFound.title} lead={notFound.lead}>
     <ul class="mt-6 grid gap-2">
-      {links.map(([label, href]) => <li><a href={href} class="link inline-block py-1">{label}</a></li>)}
+      {links.map(([label, href]) => <li><a href={href.pt} class="link inline-block py-1">{label}</a></li>)}
     </ul>
   </PageHeader>
 </Base>

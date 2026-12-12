@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import { Info, ScrollText, ShieldCheck } from '@lucide/astro';
+import PageHeader from '../components/PageHeader.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { getText } from '../lib/content.ts';
+import { formatDate } from '../lib/format.ts';
+
+interface Props {
+  locale: Locale;
+  page: 'about' | 'privacy' | 'terms';
+}
+
+const ICONS = { about: Info, privacy: ShieldCheck, terms: ScrollText } as const;
+
+const { locale, page } = Astro.props;
+const entry = await getText('pages', page, locale);
+const { title, description, updated } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES[page]}
+  title={title}
+  description={description}
+  crumbs={[{ name: title, path: ROUTES[page][locale] }]}
+>
+  <PageHeader icon={ICONS[page]} title={title} />
+  <div class="wrap pb-[clamp(3rem,6vw,5.5rem)]">
+    <div class="prose"><Content /></div>
+    <p class="mt-12 text-sm text-soft">{fill(useTexts(locale).prose.updated, { date: formatDate(updated, locale) })}</p>
+  </div>
+</Base>

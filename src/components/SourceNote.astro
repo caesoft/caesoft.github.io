@@ -1,15 +1,19 @@
 ---
-import { fill, texts } from '../i18n/index.ts';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
 import { course } from '../lib/data.ts';
 
 interface Props {
+  locale: Locale;
   pages: string;
   scope?: string;
 }
 
-const { pages, scope = fill(texts.source.scope, { year: course.appliesFrom }) } = Astro.props;
+const { locale, pages, ...props } = Astro.props;
+const t = useTexts(locale).source;
+const scope = props.scope ?? fill(t.scope, { year: course.appliesFrom });
 ---
 
 <p class="mt-6 text-sm text-soft">
-  {texts.source.label} <a href={course.source.url} class="link">{course.source.name}</a>, {pages}. {scope}
+  {t.label} <a href={course.source.url} class="link">{course.source.name}</a>, {pages}. {scope}
 </p>

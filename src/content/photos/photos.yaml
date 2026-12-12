@@ -1,51 +1,123 @@
 # Shown in this order. The first ones also appear on the home page.
-- id: rosana-bastos-fair
-  order: 1
-  src: ./rosana-bastos-fair.jpg
-  alt: Estudantes com a faixa do curso em uma sala
-  caption: Feira Vocacional do grupo Rosana Bastos
-- id: python-norte
-  order: 2
-  src: ./python-norte.jpg
-  alt: Participantes da Python Norte reunidos em um salão
-  caption: Python Norte, com apoio do CAESoft
-- id: freshman-class-2025
-  order: 3
-  src: ./freshman-class-2025.jpg
-  alt: Calouros e veteranos em um laboratório de informática
-  caption: Nivelamento para calouros de 2025, organizado pelo CAESoft com apoio da UEPA Ananindeua
 - id: flisol-2024
-  order: 4
+  order: 1
+  kind: meetup
   src: ./flisol-2024.jpg
-  alt: Público do FLISOL Ananindeua no auditório da UNAMA
-  caption: FLISOL Ananindeua, com participação do CAESoft na organização
+  alt:
+    {
+      pt: "Público do FLISOL Ananindeua no auditório da UNAMA",
+      en: "FLISOL Ananindeua audience in the UNAMA auditorium",
+    }
+  caption:
+    {
+      pt: "FLISOL Ananindeua, com participação do CAESoft na organização",
+      en: "FLISOL Ananindeua, co-organized by CAESoft",
+    }
+- id: freshman-class-2025
+  order: 2
+  kind: class
+  src: ./freshman-class-2025.jpg
+  alt:
+    {
+      pt: "Calouros e veteranos em um laboratório de informática",
+      en: "Freshmen and older students in a computer lab",
+    }
+  caption:
+    { pt: "Nivelamento para calouros de 2025", en: "Preparatory classes for the 2025 freshmen" }
+- id: ideal-fair-cidade-nova
+  order: 3
+  kind: fair
+  src: ./ideal-fair-cidade-nova.jpg
+  alt:
+    {
+      pt: "Estudantes atrás de uma mesa com robôs e equipamentos",
+      en: "Students behind a table with robots and equipment",
+    }
+  caption: { pt: "Feira Vocacional do Ideal Cidade Nova", en: "Career Fair at Ideal Cidade Nova" }
+- id: uepa-fair-team
+  order: 4
+  kind: fair
+  src: ./uepa-fair-team.jpg
+  alt:
+    {
+      pt: "Equipe da Feira Vocacional da UEPA em frente ao palco",
+      en: "UEPA Career Fair team in front of the stage",
+    }
+  caption:
+    {
+      pt: "Primeira Feira Vocacional da UEPA em Ananindeua",
+      en: "First UEPA Career Fair in Ananindeua",
+    }
 - id: aws-user-group-belem
   order: 5
+  kind: meetup
   src: ./aws-user-group-belem.jpg
-  alt: Público do encontro do AWS User Group Belém em um auditório
-  caption: AWS User Group Belém, com apoio da UEPA e do CAESoft
-- id: ideal-fair-cidade-nova
+  alt:
+    {
+      pt: "Público do encontro do AWS User Group Belém em um auditório",
+      en: "AWS User Group Belém audience in an auditorium",
+    }
+  caption:
+    {
+      pt: "AWS User Group Belém, com apoio da UEPA e do CAESoft",
+      en: "AWS User Group Belém, supported by UEPA and CAESoft",
+    }
+- id: python-norte
   order: 6
-  src: ./ideal-fair-cidade-nova.jpg
-  alt: Estudantes atrás de uma mesa com robôs e equipamentos
-  caption: Feira Vocacional do Ideal Cidade Nova
-- id: uepa-fair-team
+  kind: meetup
+  src: ./python-norte.jpg
+  alt:
+    {
+      pt: "Participantes da Python Norte reunidos em um salão",
+      en: "Python Norte attendees gathered in a hall",
+    }
+  caption: { pt: "Python Norte, com apoio do CAESoft", en: "Python Norte, supported by CAESoft" }
+- id: rosana-bastos-fair
   order: 7
-  src: ./uepa-fair-team.jpg
-  alt: Equipe da Feira Vocacional da UEPA em frente ao palco
-  caption: Primeira Feira Vocacional da UEPA em Ananindeua, com apoio do CAESoft
-- id: ideal-fair-almirante
-  order: 8
-  src: ./ideal-fair-almirante.jpg
-  alt: Estudantes com a faixa do curso em uma feira
-  caption: Feira Vocacional do Ideal Almirante Barroso
+  kind: fair
+  src: ./rosana-bastos-fair.jpg
+  alt:
+    {
+      pt: "Estudantes com a faixa do curso em uma sala",
+      en: "Students with the course banner in a classroom",
+    }
+  caption:
+    {
+      pt: "Feira Vocacional do grupo Rosana Bastos",
+      en: "Career Fair at the Rosana Bastos schools",
+    }
 - id: uepa-fair-talk
-  order: 9
+  order: 8
+  kind: fair
   src: ./uepa-fair-talk.jpg
-  alt: Quatro estudantes ao lado de uma tela com código
-  caption: Apresentação do CAESoft na primeira Feira Vocacional da UEPA
+  alt:
+    {
+      pt: "Quatro estudantes ao lado de uma tela com código",
+      en: "Four students next to a screen with code",
+    }
+  caption:
+    {
+      pt: "Apresentação do CAESoft na Feira Vocacional da UEPA",
+      en: "CAESoft presentation at the UEPA Career Fair",
+    }
+- id: ideal-fair-almirante
+  order: 9
+  kind: fair
+  src: ./ideal-fair-almirante.jpg
+  alt:
+    {
+      pt: "Estudantes com a faixa do curso em uma feira",
+      en: "Students with the course banner at a fair",
+    }
+  caption:
+    {
+      pt: "Feira Vocacional do Ideal Almirante Barroso",
+      en: "Career Fair at Ideal Almirante Barroso",
+    }
 - id: ideal-fair-batista-campos
   order: 10
+  kind: fair
   src: ./ideal-fair-batista-campos.jpg
-  alt: Quatro pessoas em uma mesa com notebook
-  caption: Feira Vocacional do Ideal Batista Campos
+  alt: { pt: "Quatro pessoas em uma mesa com notebook", en: "Four people at a table with a laptop" }
+  caption:
+    { pt: "Feira Vocacional do Ideal Batista Campos", en: "Career Fair at Ideal Batista Campos" }

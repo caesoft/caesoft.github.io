@@ -1,19 +1,21 @@
 ---
-import { fill, texts } from '../i18n/index.ts';
+import { fill, useTexts } from '../i18n/index.ts';
+import { HTML_LANG, type Locale } from '../i18n/locales.ts';
 import { site } from '../lib/data.ts';
 
 interface Props {
+  locale: Locale;
   name: string;
   number: string;
   address: string;
 }
-const { name, number, address } = Astro.props;
-const t = texts.campuses;
+const { locale, name, number, address } = Astro.props;
+const t = useTexts(locale).campuses;
 // The name of the place finds the right spot. Some addresses are descriptions that confuse the search.
 const query = encodeURIComponent(
-  `${site.university.shortName} ${site.university.name} ${number} ${name}`,
+  `${site.university.shortName} ${site.university.name.pt} ${number} ${name}`,
 );
-const embed = `https://www.google.com/maps?q=${query}&hl=${site.locale}&output=embed`;
+const embed = `https://www.google.com/maps?q=${query}&hl=${HTML_LANG[locale]}&output=embed`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
 ---
 

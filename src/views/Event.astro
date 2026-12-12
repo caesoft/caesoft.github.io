@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { type CollectionEntry, render } from 'astro:content';
+import { CalendarDays, MapPin, UsersRound } from '@lucide/astro';
+import PageHeader from '../components/PageHeader.astro';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { eventPath, ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { getText } from '../lib/content.ts';
+import { formatEventDate, formatList } from '../lib/format.ts';
+import { ogImagePath } from '../lib/og.ts';
+import { eventSchema } from '../lib/schema.ts';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'events'>;
+}
+
+const { locale, entry } = Astro.props;
+const texts = useTexts(locale);
+const { start, venue, organizers, url, cover } = entry.data;
+const text = await getText('eventTexts', entry.id, locale);
+const { title, summary } = text.data;
+const { Content } = await render(text);
+const t = texts.events;
+const origin = Astro.site as URL;
+const paths = eventPath(entry.id);
+const path = paths[locale];
+const facts = [
+  [CalendarDays, t.date, formatEventDate(start, locale)],
+  [MapPin, t.place, `${venue.name}, ${venue.address}, ${venue.city}`],
+  [UsersRound, t.organizers, formatList(organizers, locale)],
+] as const;
+---
+
+<Base
+  locale={locale}
+  locale={locale}
+  paths={paths}
+  title={title}
+  description={summary}
+  type="article"
+  crumbs={[
+    { name: texts.nav.events, path: ROUTES.events[locale] },
+    { name: title, path },
+  ]}
+  graph={[eventSchema(origin, locale, entry, text.data, new URL(ogImagePath(path), origin).href)]}
+>
+  <PageHeader title={title} lead={summary} />
+  <div class="wrap grid items-start gap-x-16 gap-y-12 pb-[clamp(3rem,6vw,5.5rem)] lg:grid-cols-[1.3fr_1fr]">
+    <div>
+      <Image
+        src={cover.src}
+        alt={cover.alt[locale]}
+        widths={[480, 720, 886]}
+        sizes="(width >= 64rem) 40rem, 92vw"
+        loading="eager"
+        class="w-full rounded-(--radius-panel)"
+      />
+      <div class="prose mt-10"><Content /></div>
+    </div>
+    <div>
+      <dl class="facts">
+        {
+          facts.map(([Drawing, term, value]) => (
+            <div class="sm:!grid-cols-[8rem_1fr]">
+              <dt class="flex items-center gap-2"><Drawing size={22} class="text-green" aria-hidden="true" />{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {url && <a href={url} class="button mt-6">{t.page}</a>}
+    </div>
+  </div>
+</Base>

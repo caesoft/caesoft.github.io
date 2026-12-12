@@ -1,0 +1,17 @@
+---
+import type { RESOURCE_ICONS } from '../lib/catalog.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: (typeof RESOURCE_ICONS)[number];
+  /** Position of the group on the page, which sets the color. */
+  group: number;
+}
+
+const COLORS = ['bg-green text-night', 'bg-lilac text-night', 'bg-ice text-night'] as const;
+const { name, group } = Astro.props;
+---
+
+<span class:list={['grid size-16 shrink-0 place-items-center rounded-(--radius-tag)', COLORS[group % COLORS.length]]}>
+  <Icon name={name} size={34} />
+</span>

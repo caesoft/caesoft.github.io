@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getNews } from '../../../lib/content.ts';
+import NewsItem from '../../../views/NewsItem.astro';
+
+export const getStaticPaths = (async () =>
+  (await getNews()).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry: entry },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<NewsItem locale="en" entry={Astro.props.entry} />

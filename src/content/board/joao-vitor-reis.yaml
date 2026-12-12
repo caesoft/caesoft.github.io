@@ -1,6 +1,8 @@
 name: João Vitor Reis
 order: 7
-role: Mídia e front-end
-description: Produz conteúdo para as redes e desenvolve as interfaces do CAESoft.
+role: { pt: Mídia e front-end, en: Media and front end }
+description:
+  pt: Produz conteúdo para as redes e desenvolve as interfaces do CAESoft.
+  en: Creates content for social media and builds the CAESoft interfaces.
 photo: ./joao-vitor-reis.jpg
 linkedin: https://www.linkedin.com/in/joaovitor-reis/

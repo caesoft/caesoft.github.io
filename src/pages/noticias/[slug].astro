@@ -1,78 +1,15 @@
 ---
-import { Image } from 'astro:assets';
-import { type CollectionEntry, getEntry, render } from 'astro:content';
-import type { GetStaticPaths } from 'astro';
-import Icon from '../../components/Icon.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import { texts } from '../../i18n/index.ts';
-import Base from '../../layouts/Base.astro';
-import { NEWS_COLORS } from '../../lib/catalog.ts';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getNews } from '../../lib/content.ts';
-import { formatDate } from '../../lib/format.ts';
-import { ogImagePath } from '../../lib/og.ts';
-import { newsPath, ROUTES } from '../../lib/routes.ts';
-import { newsSchema } from '../../lib/schema.ts';
+import NewsItem from '../../views/NewsItem.astro';
 
 export const getStaticPaths = (async () =>
   (await getNews()).map((entry) => ({
     params: { slug: entry.id },
-    props: { entry },
+    props: { entry: entry },
   }))) satisfies GetStaticPaths;
 
-interface Props {
-  entry: CollectionEntry<'news'>;
-}
-
-const { entry } = Astro.props;
-const { title, summary, date, campus, source, cover, icon } = entry.data;
-const campusName = campus ? (await getEntry(campus)).data.name : texts.news.allCampuses;
-const { Content } = await render(entry);
-const origin = Astro.site as URL;
-const path = newsPath(entry.id);
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 ---
 
-<Base
-  path={path}
-  title={title}
-  description={summary}
-  type="article"
-  crumbs={[
-    { name: texts.nav.news, path: ROUTES.news },
-    { name: title, path },
-  ]}
-  graph={[newsSchema(origin, entry, new URL(ogImagePath(path), origin).href)]}
->
-  <article>
-    <PageHeader title={title} lead={summary}>
-      <p class="mt-6 text-soft">
-        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>, {campusName}
-      </p>
-    </PageHeader>
-    <div class="wrap pb-[clamp(3rem,6vw,5.5rem)]">
-      {
-        cover ? (
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            widths={[480, 800, 1200]}
-            sizes="(width >= 76rem) 71rem, 92vw"
-            loading="eager"
-            class="mb-12 max-h-[34rem] w-full rounded-(--radius-panel) object-cover"
-          />
-        ) : (
-          <div class:list={['mb-12 flex h-56 items-center justify-center rounded-(--radius-panel) sm:h-72', NEWS_COLORS[icon]]}>
-            <Icon name={icon} size={140} />
-          </div>
-        )
-      }
-      <div class="prose"><Content /></div>
-      {
-        source && (
-          <p class="mt-10 text-sm text-soft">
-            {texts.news.source} <a href={source.url} class="link">{source.name}</a>.
-          </p>
-        )
-      }
-    </div>
-  </article>
-</Base>
+<NewsItem locale="pt" entry={Astro.props.entry} />

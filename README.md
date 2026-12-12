@@ -12,7 +12,7 @@
 
 <p align="center"><a href="README.pt-BR.md">Leia em português</a></p>
 
-Website of the Software Engineering student union of the State University of Pará, Brazil: [caesoft.github.io](https://caesoft.github.io). It serves students on four campuses, up to 1,050 km from the state capital.
+Website of the Software Engineering student union of the State University of Pará, Brazil: [caesoft.github.io](https://caesoft.github.io). It serves students on four campuses, up to 1,050 km from the state capital, in Portuguese and [English](https://caesoft.github.io/en).
 
 <p align="center">
   <img src="docs/images/home-desktop.webp" alt="Home page on a computer, with a map of the campuses" width="66%">
@@ -24,8 +24,8 @@ Website of the Software Engineering student union of the State University of Par
 - A map of the campuses, drawn from GeoJSON, and a page for each one
 - A freshman guide with a grade scale, exam table and extra hours
 - The curriculum, checked by a test that adds up every subject
-- News with RSS, events and photos
-- All texts in one JSON file and all facts in YAML and Markdown
+- News with RSS, events, photos, partners and links for students
+- Two languages, with texts in JSON and facts in YAML and Markdown
 
 ## Make it yours
 
@@ -50,4 +50,4 @@ You can help without knowing how to code. The [documentation](docs/README.md) sh
 
 The code uses the [MIT license](LICENSE) and the texts use [CC BY 4.0](LICENSE-CONTENT). Logos, trademarks and photos of people are not covered. See [NOTICE.md](NOTICE.md).
 
-This site is run by students and is not an official channel of the university. Built by [Jorge Hermes](https://www.jhermesn.dev), [Marcello Santos](https://github.com/marcellosant) and [Valdemiro Facundo](https://github.com/valdemirofacundo).
+This site is run by students and is not an official channel of the university. Built by [Jorge Hermes](https://www.jhermesn.dev), [Marcello Santos](https://github.com/marcellosant), [Valdemiro Facundo](https://github.com/valdemirofacundo) and [Thaylan Fonseca](https://github.com/thaylanbf1).

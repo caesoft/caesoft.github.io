@@ -1,27 +1,36 @@
 ---
 import {
+  BookOpen,
   BriefcaseBusiness,
   CalendarCheck,
   CalendarDays,
   Clock,
   CodeXml,
+  FileText,
+  FlaskConical,
   GraduationCap,
-  Library,
+  KeyRound,
   Lightbulb,
+  LogIn,
   Megaphone,
+  MicVocal,
   Newspaper,
+  Presentation,
   Rocket,
   School,
   Smartphone,
+  TabletSmartphone,
   Target,
   Trophy,
+  Users,
 } from '@lucide/astro';
-import type { GUIDE_ICONS, NEWS_ICONS, RESOURCE_ICONS } from '../lib/catalog.ts';
+import type { GUIDE_ICONS, NEWS_ICONS, PHOTO_KINDS, RESOURCE_ICONS } from '../lib/catalog.ts';
 
 type Name =
   | (typeof NEWS_ICONS)[number]
   | (typeof GUIDE_ICONS)[number]
-  | (typeof RESOURCE_ICONS)[number];
+  | (typeof RESOURCE_ICONS)[number]
+  | (typeof PHOTO_KINDS)[number];
 
 interface Props {
   name: Name;
@@ -42,9 +51,17 @@ const icons = {
   internship: BriefcaseBusiness,
   thesis: GraduationCap,
   tips: Lightbulb,
-  school: School,
-  library: Library,
+  talk: MicVocal,
+  portal: LogIn,
+  document: FileText,
+  book: BookOpen,
+  tablet: TabletSmartphone,
+  article: FlaskConical,
+  key: KeyRound,
   code: CodeXml,
+  fair: School,
+  class: Presentation,
+  meetup: Users,
 } satisfies Record<Name, typeof Newspaper>;
 
 const { name, size = 24, class: className } = Astro.props;

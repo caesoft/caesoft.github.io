@@ -1,6 +1,8 @@
 name: Matheus Luz
 order: 5
-role: Tesouraria
-description: Cuida do orçamento, das despesas e da arrecadação.
+role: { pt: Tesouraria, en: Treasurer }
+description:
+  pt: Cuida do orçamento, das despesas e da arrecadação.
+  en: Takes care of the budget, expenses and fundraising.
 photo: ./matheus-luz.jpg
 linkedin: https://www.linkedin.com/in/matheusluzsilva/

@@ -1,42 +1,53 @@
 ---
 import { Image } from 'astro:assets';
 import { type CollectionEntry, getEntry } from 'astro:content';
-import { texts } from '../i18n/index.ts';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { newsPath } from '../i18n/routes.ts';
 import { NEWS_COLORS } from '../lib/catalog.ts';
-import { formatDate } from '../lib/format.ts';
-import { newsPath } from '../lib/routes.ts';
+import { getText } from '../lib/content.ts';
+import { formatMonth } from '../lib/format.ts';
 import Icon from './Icon.astro';
 
 interface Props {
+  locale: Locale;
   entry: CollectionEntry<'news'>;
   heading: 'h2' | 'h3';
 }
 
-const { entry, heading: Heading } = Astro.props;
-const { title, date, campus, cover, icon } = entry.data;
-const place = campus ? (await getEntry(campus)).data.name : texts.news.allCampuses;
+const { locale, entry, heading: Heading } = Astro.props;
+const { month, campus, cover, icon } = entry.data;
+const { title } = (await getText('newsTexts', entry.id, locale)).data;
+const place = campus ? (await getEntry(campus)).data.name : useTexts(locale).news.allCampuses;
 ---
 
 <article class="group relative">
-  {
-    cover ? (
-      <Image
-        src={cover.src}
-        alt=""
-        widths={[400, 640, 886]}
-        sizes="(width >= 48rem) 34rem, 92vw"
-        class="aspect-16/9 w-full rounded-(--radius-panel) object-cover"
-      />
-    ) : (
-      <div class:list={['flex aspect-16/9 items-center justify-center rounded-(--radius-panel)', NEWS_COLORS[icon]]}>
-        <Icon name={icon} size={120} />
-      </div>
-    )
-  }
-  <Heading class="text-title mt-5">
-    <a href={newsPath(entry.id)} class="after:absolute after:inset-0 group-hover:text-green">{title}</a>
+  <div class="relative aspect-3/2 overflow-hidden rounded-(--radius-panel)">
+    {
+      cover ? (
+        <>
+          <Image
+            src={cover.src}
+            alt=""
+            widths={[400, 560, 800]}
+            sizes="(width >= 64rem) 23rem, (width >= 40rem) 45vw, 92vw"
+            class="h-full w-full object-cover object-[50%_30%]"
+          />
+          <span class:list={['absolute bottom-0 left-0 grid size-14 place-items-center', NEWS_COLORS[icon]]}>
+            <Icon name={icon} size={30} />
+          </span>
+        </>
+      ) : (
+        <div class:list={['flex h-full items-center justify-center', NEWS_COLORS[icon]]}>
+          <Icon name={icon} size={120} />
+        </div>
+      )
+    }
+  </div>
+  <Heading class="text-heading mt-4">
+    <a href={newsPath(entry.id)[locale]} class="after:absolute after:inset-0 group-hover:text-green">{title}</a>
   </Heading>
-  <p class="mt-2 text-soft">
-    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>, {place}
+  <p class="mt-1 text-[0.9375rem] text-soft">
+    <time datetime={month} class="inline-block first-letter:uppercase">{formatMonth(month, locale)}</time>, {place}
   </p>
 </article>

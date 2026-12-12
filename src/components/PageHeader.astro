@@ -1,13 +1,27 @@
 ---
+import type { House } from '@lucide/astro';
+
 interface Props {
   title: string;
   lead?: string;
+  icon?: typeof House;
 }
-const { title, lead } = Astro.props;
+const { title, lead, icon: Drawing } = Astro.props;
 ---
 
-<header class="wrap pt-[clamp(2.5rem,6vw,5rem)] pb-[clamp(2rem,4vw,3rem)]">
-  <h1 class="text-display max-w-[20ch]">{title}</h1>
-  {lead && <p class="mt-6 max-w-[62ch] text-lg text-soft">{lead}</p>}
+<header class="wrap pt-[clamp(2rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]">
+  <div class="flex flex-col-reverse items-start justify-between gap-x-10 gap-y-6 sm:flex-row sm:items-center">
+    <div>
+      <h1 class="text-display max-w-[20ch]">{title}</h1>
+      {lead && <p class="mt-5 max-w-[62ch] text-lg text-soft">{lead}</p>}
+    </div>
+    {
+      Drawing && (
+        <span class="grid size-20 shrink-0 place-items-center rounded-(--radius-panel) bg-indigo sm:size-40 lg:size-52">
+          <Drawing stroke-width={1.5} class="size-1/2" aria-hidden="true" />
+        </span>
+      )
+    }
+  </div>
   <slot />
 </header>

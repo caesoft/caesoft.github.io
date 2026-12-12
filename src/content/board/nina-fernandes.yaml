@@ -1,6 +1,8 @@
 name: Nina Fernandes
 order: 8
-role: Mídias sociais
-description: Planeja e publica o conteúdo das redes do CAESoft.
+role: { pt: Mídias sociais, en: Social media }
+description:
+  pt: Planeja e publica o conteúdo das redes do CAESoft.
+  en: Plans and publishes the CAESoft social media content.
 photo: ./nina-fernandes.jpg
 linkedin: https://www.linkedin.com/in/ninagf/

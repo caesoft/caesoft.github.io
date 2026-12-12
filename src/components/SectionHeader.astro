@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  link: string;
+  href: string;
+  /** Keeps the link in the color of the text, for colored backgrounds. */
+  plain?: boolean;
+}
+
+const { title, link, href, plain = false } = Astro.props;
+---
+
+<div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+  <h2 class="text-title">{title}</h2>
+  <a href={href} class:list={['py-1', plain ? 'underline underline-offset-4' : 'link']}>{link}</a>
+</div>

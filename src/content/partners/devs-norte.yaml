@@ -1,6 +1,8 @@
 name: Devs Norte
 order: 2
-category: Comunidade
-description: Comunidade de pessoas desenvolvedoras da Região Norte.
+category: community
+description:
+  pt: Comunidade de pessoas desenvolvedoras da Região Norte.
+  en: Community of developers from Northern Brazil.
 logo: ./devs-norte.jpg
 url: https://t.me/devsnorte

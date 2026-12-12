@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  photo: CollectionEntry<'photos'>;
+  sizes: string;
+  class?: string | undefined;
+}
+
+const { locale, photo, sizes, class: className } = Astro.props;
+const { src, alt, caption, kind } = photo.data;
+---
+
+<li class:list={['panel flex flex-col overflow-hidden', className]}>
+  <Image src={src} alt={alt[locale]} widths={[360, 560, 800, 1200]} sizes={sizes} class="min-h-0 w-full flex-1 object-cover" />
+  <div class="flex items-start gap-3 p-4">
+    <span class="grid size-10 shrink-0 place-items-center rounded-(--radius-tag) bg-green text-night">
+      <Icon name={kind} size={22} />
+    </span>
+    <p class="leading-snug">
+      <span class="block text-sm text-soft">{useTexts(locale).events.kinds[kind]}</span>
+      {caption[locale]}
+    </p>
+  </div>
+</li>

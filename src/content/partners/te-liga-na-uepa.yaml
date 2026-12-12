@@ -1,6 +1,8 @@
 name: TE LIGA NA UEPA
 order: 3
-category: Divulgação
-description: Canal extraoficial no WhatsApp com eventos e oportunidades da UEPA.
+category: news
+description:
+  pt: Canal extraoficial no WhatsApp com eventos e oportunidades da UEPA.
+  en: Unofficial WhatsApp channel with UEPA events and opportunities.
 logo: ./te-liga-na-uepa.jpg
 url: https://www.whatsapp.com/channel/0029Vb51w8x60eBbVwEEYN2B

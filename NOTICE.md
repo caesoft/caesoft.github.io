@@ -6,7 +6,7 @@ The [MIT](LICENSE) and [CC BY 4.0](LICENSE-CONTENT) licenses do not apply to:
 
 - **CAESoft brand.** The name, the symbol and the logo in `src/assets/brand/`, `public/` and `docs/images/logo.svg`.
 - **Partner logos.** The images in `src/content/partners/` belong to each organization.
-- **Photos of people.** The images in `src/content/board/` and `src/content/photos/` are published with permission. Reusing them requires a new permission.
+- **Photos of people.** The images in `src/content/board/`, `src/content/photos/` and `src/content/news/` are published with permission or credited to their authors. Reusing them requires a new permission.
 
 If you adapt this project, replace these files with your own.
 

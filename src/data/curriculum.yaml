@@ -1,83 +1,223 @@
 # Curriculum from PPC 2025, p. 36 to 39. Hours are class hours of 50 minutes.
 # distance: how many of those hours may be taught remotely.
 semesters:
-  - - { name: Algoritmos e Programação Estruturada, hours: 80, distance: 20 }
-    - { name: "Cultura, Sociedade e Tecnologia", hours: 80, distance: 40 }
-    - { name: Fundamentos de Sistemas Operacionais, hours: 80, distance: 40 }
-    - { name: Lógica Computacional, hours: 80, distance: 20 }
-    - { name: Programação Web I, hours: 80, distance: 20 }
-  - - { name: Banco de Dados I, hours: 80, distance: 20 }
-    - { name: "Estrutura de Dados, Pesquisa e Ordenação", hours: 80, distance: 20 }
-    - { name: Fundamentos de Engenharia de Software, hours: 60, distance: 30 }
-    - { name: Programação Web II, hours: 80, distance: 20 }
-    - { name: Projeto Extensionista I, hours: 80, distance: 15, kind: extension }
-  - - { name: Análise Orientada a Objetos, hours: 60, distance: 30 }
-    - { name: Banco de Dados II, hours: 80, distance: 20 }
-    - { name: Processos de Desenvolvimento de Software, hours: 80, distance: 40 }
-    - { name: Programação Orientada a Objetos, hours: 90, distance: 20 }
-    - { name: Projeto Extensionista II, hours: 80, distance: 15, kind: extension }
-  - - { name: Análise e Projeto de Algoritmos, hours: 80, distance: 20 }
-    - { name: Banco de Dados III, hours: 80, distance: 20 }
-    - { name: Linguagens Formais e Compiladores, hours: 80, distance: 40 }
-    - { name: Microcontroladores e Microprocessadores, hours: 90, distance: 30 }
-    - { name: Projeto Extensionista III, hours: 80, distance: 15, kind: extension }
-  - - { name: Arquitetura de Software, hours: 80, distance: 40 }
-    - { name: Estatística Aplicada à Informática, hours: 80, distance: 0 }
-    - { name: Fundamentos e Projeto de Redes de Computadores, hours: 80, distance: 40 }
-    - { name: Gerência de Projetos, hours: 80, distance: 40 }
-    - { name: Programação Mobile, hours: 80, distance: 20 }
-    - { name: Projeto Extensionista IV, hours: 80, distance: 15, kind: extension }
-  - - { name: Gestão de Infraestrutura de Redes, hours: 80, distance: 40 }
-    - { name: Interação Humano-Computador, hours: 80, distance: 40 }
-    - { name: Inteligência Computacional, hours: 80, distance: 20 }
-    - { name: Sistemas Multirrobóticos, hours: 80, distance: 0 }
-    - { name: Projeto Extensionista V, hours: 80, distance: 15, kind: extension }
-  - - { name: Desenvolvimento com Containers, hours: 80, distance: 40 }
-    - { name: Estimativa de Software, hours: 80, distance: 20 }
-    - { name: Projeto de Trabalho de Conclusão de Curso, hours: 80, distance: 20 }
-    - { name: Ciência de Dados, hours: 80, distance: 20 }
-    - { name: Teste de Software, hours: 80, distance: 20 }
-  - - { name: Cibersegurança, hours: 80, distance: 40 }
-    - { name: DevOps - Integração e Entrega Contínuas, hours: 80, distance: 40 }
-    - { name: Inovação Tecnológica e Empreendedorismo, hours: 60, distance: 30 }
-    - { name: Primeira optativa, hours: 80, distance: 60 }
-    - { name: Segunda optativa, hours: 80, distance: 60 }
-    - { name: Trabalho de Conclusão de Curso, hours: 120, distance: 0, kind: thesis }
+  - - {
+        name:
+          { pt: Algoritmos e Programação Estruturada, en: Algorithms and Structured Programming },
+        hours: 80,
+        distance: 20,
+      }
+    - {
+        name: { pt: "Cultura, Sociedade e Tecnologia", en: "Culture, Society and Technology" },
+        hours: 80,
+        distance: 40,
+      }
+    - {
+        name: { pt: Fundamentos de Sistemas Operacionais, en: Operating System Fundamentals },
+        hours: 80,
+        distance: 40,
+      }
+    - { name: { pt: Lógica Computacional, en: Computational Logic }, hours: 80, distance: 20 }
+    - { name: { pt: Programação Web I, en: Web Programming I }, hours: 80, distance: 20 }
+  - - { name: { pt: Banco de Dados I, en: Databases I }, hours: 80, distance: 20 }
+    - {
+        name:
+          {
+            pt: "Estrutura de Dados, Pesquisa e Ordenação",
+            en: "Data Structures, Searching and Sorting",
+          },
+        hours: 80,
+        distance: 20,
+      }
+    - {
+        name: { pt: Fundamentos de Engenharia de Software, en: Software Engineering Fundamentals },
+        hours: 60,
+        distance: 30,
+      }
+    - { name: { pt: Programação Web II, en: Web Programming II }, hours: 80, distance: 20 }
+    - {
+        name: { pt: Projeto Extensionista I, en: Outreach Project I },
+        hours: 80,
+        distance: 15,
+        kind: extension,
+      }
+  - - {
+        name: { pt: Análise Orientada a Objetos, en: Object-Oriented Analysis },
+        hours: 60,
+        distance: 30,
+      }
+    - { name: { pt: Banco de Dados II, en: Databases II }, hours: 80, distance: 20 }
+    - {
+        name: { pt: Processos de Desenvolvimento de Software, en: Software Development Processes },
+        hours: 80,
+        distance: 40,
+      }
+    - {
+        name: { pt: Programação Orientada a Objetos, en: Object-Oriented Programming },
+        hours: 90,
+        distance: 20,
+      }
+    - {
+        name: { pt: Projeto Extensionista II, en: Outreach Project II },
+        hours: 80,
+        distance: 15,
+        kind: extension,
+      }
+  - - {
+        name: { pt: Análise e Projeto de Algoritmos, en: Algorithm Analysis and Design },
+        hours: 80,
+        distance: 20,
+      }
+    - { name: { pt: Banco de Dados III, en: Databases III }, hours: 80, distance: 20 }
+    - {
+        name: { pt: Linguagens Formais e Compiladores, en: Formal Languages and Compilers },
+        hours: 80,
+        distance: 40,
+      }
+    - {
+        name:
+          { pt: Microcontroladores e Microprocessadores, en: Microcontrollers and Microprocessors },
+        hours: 90,
+        distance: 30,
+      }
+    - {
+        name: { pt: Projeto Extensionista III, en: Outreach Project III },
+        hours: 80,
+        distance: 15,
+        kind: extension,
+      }
+  - - { name: { pt: Arquitetura de Software, en: Software Architecture }, hours: 80, distance: 40 }
+    - {
+        name: { pt: Estatística Aplicada à Informática, en: Statistics Applied to Computing },
+        hours: 80,
+        distance: 0,
+      }
+    - {
+        name:
+          {
+            pt: Fundamentos e Projeto de Redes de Computadores,
+            en: Computer Network Fundamentals and Design,
+          },
+        hours: 80,
+        distance: 40,
+      }
+    - { name: { pt: Gerência de Projetos, en: Project Management }, hours: 80, distance: 40 }
+    - { name: { pt: Programação Mobile, en: Mobile Programming }, hours: 80, distance: 20 }
+    - {
+        name: { pt: Projeto Extensionista IV, en: Outreach Project IV },
+        hours: 80,
+        distance: 15,
+        kind: extension,
+      }
+  - - {
+        name: { pt: Gestão de Infraestrutura de Redes, en: Network Infrastructure Management },
+        hours: 80,
+        distance: 40,
+      }
+    - {
+        name: { pt: Interação Humano-Computador, en: Human-Computer Interaction },
+        hours: 80,
+        distance: 40,
+      }
+    - {
+        name: { pt: Inteligência Computacional, en: Computational Intelligence },
+        hours: 80,
+        distance: 20,
+      }
+    - { name: { pt: Sistemas Multirrobóticos, en: Multi-Robot Systems }, hours: 80, distance: 0 }
+    - {
+        name: { pt: Projeto Extensionista V, en: Outreach Project V },
+        hours: 80,
+        distance: 15,
+        kind: extension,
+      }
+  - - {
+        name: { pt: Desenvolvimento com Containers, en: Development with Containers },
+        hours: 80,
+        distance: 40,
+      }
+    - { name: { pt: Estimativa de Software, en: Software Estimation }, hours: 80, distance: 20 }
+    - {
+        name: { pt: Projeto de Trabalho de Conclusão de Curso, en: Final Project Planning },
+        hours: 80,
+        distance: 20,
+      }
+    - { name: { pt: Ciência de Dados, en: Data Science }, hours: 80, distance: 20 }
+    - { name: { pt: Teste de Software, en: Software Testing }, hours: 80, distance: 20 }
+  - - { name: { pt: Cibersegurança, en: Cybersecurity }, hours: 80, distance: 40 }
+    - {
+        name:
+          {
+            pt: DevOps - Integração e Entrega Contínuas,
+            en: DevOps - Continuous Integration and Delivery,
+          },
+        hours: 80,
+        distance: 40,
+      }
+    - {
+        name:
+          {
+            pt: Inovação Tecnológica e Empreendedorismo,
+            en: Technological Innovation and Entrepreneurship,
+          },
+        hours: 60,
+        distance: 30,
+      }
+    - { name: { pt: Primeira optativa, en: First elective }, hours: 80, distance: 60 }
+    - { name: { pt: Segunda optativa, en: Second elective }, hours: 80, distance: 60 }
+    - {
+        name: { pt: Trabalho de Conclusão de Curso, en: Final Project },
+        hours: 120,
+        distance: 0,
+        kind: thesis,
+      }
 
 electives:
   hours: 80
   names:
-    - Acessibilidade e Inclusão Digital
-    - Agilidade em Software
-    - Análise de Projetos com Design Thinking
-    - Análise e Visualização de Dados
-    - Computação em Nuvem
-    - Computação Evolutiva
-    - Design de Produtos Interativos com Internet das Coisas
-    - Direito Aplicado à Informática
-    - Direitos Humanos e dos Povos Tradicionais
-    - Educação Socioambiental
-    - Escrita de Artigos Científicos
-    - Fundamentos de Sistemas de Informação
-    - Gerência da Conectividade Computacional
-    - Governança de TIC
-    - Inglês Instrumental
-    - Inteligência Artificial Generativa
-    - Introdução ao Desenvolvimento de Jogos Digitais
-    - Linguagem Brasileira de Sinais (Libras)
-    - Logística e Supply Chain
-    - Marketing Relacional
-    - Mineração de Dados
-    - Multimídia e Interatividade
-    - Realidade Virtual
-    - Redes Neurais Artificiais
-    - Robótica Móvel
-    - Sistemas Fuzzy
-    - Tecnologia em Contexto Social
-    - Tecnologias Assistivas
-    - Tópicos Especiais em Banco de Dados
-    - Tópicos Especiais em Ciência de Dados
-    - Tópicos Especiais em Computação
-    - Tópicos Especiais em Engenharia de Software
-    - Tópicos Especiais em Inteligência Computacional
-    - Tópicos Especiais em Redes de Computadores
+    - { pt: Acessibilidade e Inclusão Digital, en: Accessibility and Digital Inclusion }
+    - { pt: Agilidade em Software, en: Agile Software }
+    - { pt: Análise de Projetos com Design Thinking, en: Project Analysis with Design Thinking }
+    - { pt: Análise e Visualização de Dados, en: Data Analysis and Visualization }
+    - { pt: Computação em Nuvem, en: Cloud Computing }
+    - { pt: Computação Evolutiva, en: Evolutionary Computing }
+    - {
+        pt: Design de Produtos Interativos com Internet das Coisas,
+        en: Interactive Product Design with the Internet of Things,
+      }
+    - { pt: Direito Aplicado à Informática, en: Computer Law }
+    - {
+        pt: Direitos Humanos e dos Povos Tradicionais,
+        en: Human Rights and Rights of Traditional Peoples,
+      }
+    - { pt: Educação Socioambiental, en: Social and Environmental Education }
+    - { pt: Escrita de Artigos Científicos, en: Scientific Writing }
+    - { pt: Fundamentos de Sistemas de Informação, en: Information System Fundamentals }
+    - { pt: Gerência da Conectividade Computacional, en: Connectivity Management }
+    - { pt: Governança de TIC, en: IT Governance }
+    - { pt: Inglês Instrumental, en: English for Specific Purposes }
+    - { pt: Inteligência Artificial Generativa, en: Generative Artificial Intelligence }
+    - { pt: Introdução ao Desenvolvimento de Jogos Digitais, en: Introduction to Game Development }
+    - { pt: Linguagem Brasileira de Sinais (Libras), en: Brazilian Sign Language (Libras) }
+    - { pt: Logística e Supply Chain, en: Logistics and Supply Chain }
+    - { pt: Marketing Relacional, en: Relationship Marketing }
+    - { pt: Mineração de Dados, en: Data Mining }
+    - { pt: Multimídia e Interatividade, en: Multimedia and Interactivity }
+    - { pt: Realidade Virtual, en: Virtual Reality }
+    - { pt: Redes Neurais Artificiais, en: Artificial Neural Networks }
+    - { pt: Robótica Móvel, en: Mobile Robotics }
+    - { pt: Sistemas Fuzzy, en: Fuzzy Systems }
+    - { pt: Tecnologia em Contexto Social, en: Technology in Social Context }
+    - { pt: Tecnologias Assistivas, en: Assistive Technologies }
+    - { pt: Tópicos Especiais em Banco de Dados, en: Special Topics in Databases }
+    - { pt: Tópicos Especiais em Ciência de Dados, en: Special Topics in Data Science }
+    - { pt: Tópicos Especiais em Computação, en: Special Topics in Computing }
+    - {
+        pt: Tópicos Especiais em Engenharia de Software,
+        en: Special Topics in Software Engineering,
+      }
+    - {
+        pt: Tópicos Especiais em Inteligência Computacional,
+        en: Special Topics in Computational Intelligence,
+      }
+    - { pt: Tópicos Especiais em Redes de Computadores, en: Special Topics in Computer Networks }

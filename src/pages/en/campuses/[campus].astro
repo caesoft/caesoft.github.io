@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCampuses } from '../../../lib/content.ts';
+import Campus from '../../../views/Campus.astro';
+
+export const getStaticPaths = (async () =>
+  (await getCampuses()).map((entry) => ({
+    params: { campus: entry.id },
+    props: { campus: entry },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<Campus locale="en" campus={Astro.props.campus} />

@@ -1,12 +1,18 @@
 ---
 import { CircleCheck, CircleX, PenLine } from '@lucide/astro';
-import { texts } from '../i18n/index.ts';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
 import { course } from '../lib/data.ts';
 import { formatNumber } from '../lib/format.ts';
 
+interface Props {
+  locale: Locale;
+}
+
 const MAXIMUM = 10;
+const { locale } = Astro.props;
 const { finalExamFrom, directApproval } = course.grading;
-const t = texts.guide.scale;
+const t = useTexts(locale).guide.scale;
 const bands = [
   { from: 0, to: finalExamFrom, label: t.fail, Drawing: CircleX, color: 'bg-coral' },
   { from: finalExamFrom, to: directApproval, label: t.exam, Drawing: PenLine, color: 'bg-lilac' },
@@ -29,8 +35,8 @@ const bands = [
             <span class="font-display text-[0.8125rem] leading-tight font-bold sm:text-lg">{label}</span>
           </div>
           <div class="mt-2 flex justify-between font-display font-bold tabular-nums">
-            <span>{formatNumber(from)}</span>
-            {to === MAXIMUM && <span>{formatNumber(to)}</span>}
+            <span>{formatNumber(from, locale)}</span>
+            {to === MAXIMUM && <span>{formatNumber(to, locale)}</span>}
           </div>
         </div>
       ))

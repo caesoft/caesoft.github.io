@@ -1,6 +1,8 @@
 name: Jorge Hermes
 order: 3
-role: Desenvolvimento
-description: Cuida dos projetos de tecnologia do CAESoft.
+role: { pt: Desenvolvimento, en: Development }
+description:
+  pt: Cuida dos projetos de tecnologia do CAESoft.
+  en: Takes care of the technology projects of CAESoft.
 photo: ./jorge-hermes.jpg
 linkedin: https://www.linkedin.com/in/jhermesn/

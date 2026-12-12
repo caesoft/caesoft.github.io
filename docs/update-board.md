@@ -14,8 +14,10 @@ Each person has a `.yaml` file and a photo in `src/content/board`.
    ```yaml
    name: First Last
    order: 1            # position on the page
-   role: Presidência
-   description: One sentence about what the person does.
+   role: { pt: Presidência, en: President }
+   description:
+     pt: Uma frase sobre o que a pessoa faz.
+     en: One sentence about what the person does.
    photo: ./first-last.jpg
    linkedin: https://www.linkedin.com/in/user/   # optional
    ```

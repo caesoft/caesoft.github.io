@@ -1,52 +1,72 @@
 ---
+import { Languages } from '@lucide/astro';
 import Wordmark from '../assets/brand/wordmark.svg';
-import { texts } from '../i18n/index.ts';
+import { useTexts } from '../i18n/index.ts';
+import { HTML_LANG, type Locale } from '../i18n/locales.ts';
+import { type LocalizedPath, ROUTES, type RouteKey } from '../i18n/routes.ts';
 import { site } from '../lib/data.ts';
-import { ROUTES } from '../lib/routes.ts';
 
 interface Props {
-  path: string;
+  locale: Locale;
+  paths: LocalizedPath;
 }
 
-const { path } = Astro.props;
-const t = texts.nav;
+const { locale, paths } = Astro.props;
+const t = useTexts(locale).nav;
+const otherLocale: Locale = locale === 'pt' ? 'en' : 'pt';
 const items = [
-  [t.course, ROUTES.course],
-  [t.campuses, ROUTES.campuses],
-  [t.guide, ROUTES.guide],
-  [t.news, ROUTES.news],
-  [t.about, ROUTES.about],
-] as const;
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+  'course',
+  'campuses',
+  'guide',
+  'resources',
+  'events',
+  'news',
+  'about',
+] as const satisfies RouteKey[];
+const isCurrent = (key: RouteKey) =>
+  paths[locale] === ROUTES[key][locale] || paths[locale].startsWith(`${ROUTES[key][locale]}/`);
+const switchLink = {
+  href: paths[otherLocale],
+  hreflang: HTML_LANG[otherLocale],
+  lang: HTML_LANG[otherLocale],
+};
 ---
 
 <header class="sticky top-0 z-20 border-b border-line bg-night">
-  <div class="wrap flex h-18 items-center justify-between gap-6">
-    <a href={ROUTES.home} class="shrink-0 py-2">
+  <div class="wrap flex h-18 items-center justify-between gap-3">
+    <a href={ROUTES.home[locale]} class="shrink-0 py-2">
       <Wordmark width={115} height={42} aria-hidden="true" />
       <span class="sr-only">{t.logo}</span>
     </a>
 
-    <nav aria-label={t.label} class="hidden items-center gap-7 lg:flex">
-      <ul class="flex gap-7">
+    <nav aria-label={t.label} class="hidden items-center gap-6 xl:flex">
+      <ul class="flex gap-6">
         {
-          items.map(([label, href]) => (
+          items.map((key) => (
             <li>
               <a
-                href={href}
-                aria-current={isCurrent(href) ? 'page' : undefined}
-                class="block py-2 decoration-green decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+                href={ROUTES[key][locale]}
+                aria-current={isCurrent(key) ? 'page' : undefined}
+                class="block py-2 whitespace-nowrap decoration-green decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
               >
-                {label}
+                {t[key]}
               </a>
             </li>
           ))
         }
       </ul>
+      <a {...switchLink} class="flex items-center gap-2 border-l border-line py-2 pl-6 hover:text-green">
+        <Languages size={20} aria-hidden="true" />{t.switch}
+      </a>
       <a href={site.links.instagram} class="button button-main">{t.contact}</a>
     </nav>
 
-    <button type="button" popovertarget="menu" class="button lg:hidden">{t.menu}</button>
+    <div class="flex items-center gap-1 sm:gap-3 xl:hidden">
+      <a {...switchLink} class="flex min-h-12 items-center gap-2 px-2 hover:text-green">
+        <Languages size={20} class="hidden sm:block" aria-hidden="true" />{t.switch}
+      </a>
+      <button type="button" popovertarget="menu" class="button max-sm:px-4">{t.menu}</button>
+    </div>
   </div>
 
   <nav
@@ -57,14 +77,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   >
     <ul class="wrap pt-2 pb-6">
       {
-        items.map(([label, href]) => (
+        items.map((key) => (
           <li class="border-b border-line">
             <a
-              href={href}
-              aria-current={isCurrent(href) ? 'page' : undefined}
+              href={ROUTES[key][locale]}
+              aria-current={isCurrent(key) ? 'page' : undefined}
               class="block py-4 font-display text-lg font-semibold aria-[current=page]:text-green"
             >
-              {label}
+              {t[key]}
             </a>
           </li>
         ))

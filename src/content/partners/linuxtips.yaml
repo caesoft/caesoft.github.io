@@ -1,6 +1,8 @@
 name: LinuxTips
 order: 7
-category: Educação
-description: Comunidade e escola brasileira de Linux, containers e software livre.
+category: education
+description:
+  pt: Comunidade e escola brasileira de Linux, containers e software livre.
+  en: Brazilian community and school of Linux, containers and free software.
 logo: ./linuxtips.jpg
 url: https://linuxtips.io/

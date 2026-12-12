@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { HASH_LINKS } from '../../src/lib/routes.ts';
+import { HASH_LINKS } from '../../src/lib/hash-links.ts';
 import { DIST, isServed, ORIGIN, pages, redirects } from './pages.ts';
 
 const each = pages.map((page) => [page.path, page.root] as const);
@@ -24,6 +24,16 @@ const pageAt = (path: string) => {
 describe.each(each)('%s', (path, root) => {
   it('declares its own address as canonical', () => {
     expect(attribute(root, 'link[rel=canonical]', 'href')).toBe(new URL(path, ORIGIN).href);
+  });
+
+  it('links both languages to pages that exist', () => {
+    const alternates = root.querySelectorAll('link[rel=alternate][hreflang]');
+    expect(alternates.map((link) => link.getAttribute('hreflang'))).toEqual([
+      'pt-BR',
+      'en',
+      'x-default',
+    ]);
+    expect(alternates.filter((link) => !isServed(link.getAttribute('href') ?? ''))).toEqual([]);
   });
 
   it('has one main heading, a title and a description that fits a search result', () => {
@@ -61,7 +71,7 @@ describe.each(each)('%s', (path, root) => {
 });
 
 describe('structured data', () => {
-  it.each(each.filter(([path]) => path.startsWith('/noticias/')))(
+  it.each(each.filter(([path]) => /\/(noticias|news)\//.test(path)))(
     '%s has the fields Google requires for news',
     (_, root) => {
       const article = ofType(root, 'NewsArticle');
@@ -73,7 +83,7 @@ describe('structured data', () => {
     },
   );
 
-  it.each(each.filter(([path]) => path.startsWith('/acoes/')))(
+  it.each(each.filter(([path]) => /\/(acoes|events)\//.test(path)))(
     '%s has the fields Google requires for events',
     (_, root) => {
       expect(ofType(root, 'Event')).toMatchObject({
@@ -97,10 +107,13 @@ describe('whole site', () => {
     expect(listed.sort()).toEqual(pages.map(({ path }) => new URL(path, ORIGIN).href).sort());
   });
 
-  it('lists every news item in the RSS feed', () => {
-    const feed = readFileSync(`${DIST}/rss.xml`, 'utf8');
+  it.each([
+    ['rss.xml', '/noticias/'],
+    ['en/rss.xml', '/en/news/'],
+  ])('lists every news item in %s', (file, folder) => {
+    const feed = readFileSync(`${DIST}/${file}`, 'utf8');
     const listed = [...feed.matchAll(/<item>.*?<link>([^<]+)<\/link>/gs)].map(([, url]) => url);
-    const news = pages.filter(({ path }) => path.startsWith('/noticias/'));
+    const news = pages.filter(({ path }) => path.startsWith(folder));
     expect(listed.sort()).toEqual(news.map(({ path }) => new URL(path, ORIGIN).href).sort());
   });
 

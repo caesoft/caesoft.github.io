@@ -1,6 +1,8 @@
 name: Icaro Matheus
 order: 6
-role: Comunicação e atendimento
-description: Responde mensagens e e-mails e atende os estudantes.
+role: { pt: Comunicação e atendimento, en: Communication and support }
+description:
+  pt: Responde mensagens e e-mails e atende os estudantes.
+  en: Answers messages and e-mails and supports students.
 photo: ./icaro-matheus.jpg
 linkedin: https://www.linkedin.com/in/icaro-matheus-silva/

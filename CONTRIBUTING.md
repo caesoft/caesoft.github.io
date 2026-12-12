@@ -28,7 +28,7 @@ CI runs the same commands plus Lighthouse, and blocks the pull request when one 
 
 ## Conventions
 
-- Code, comments, file names and commit messages are in English. What visitors read is in Portuguese.
+- Code, comments, file names and commit messages are in English. What visitors read is in Portuguese and English.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org), with one change each:
 
 ```

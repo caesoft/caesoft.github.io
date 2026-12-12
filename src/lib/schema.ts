@@ -1,27 +1,28 @@
 import type { CollectionEntry } from 'astro:content';
-import { texts } from '../i18n/index.ts';
+import { useTexts } from '../i18n/index.ts';
+import { HTML_LANG, type Locale } from '../i18n/locales.ts';
+import { campusPath, eventPath, newsPath, ROUTES } from '../i18n/routes.ts';
 import { course, site } from './data.ts';
-import { campusPath, eventPath, newsPath, ROUTES } from './routes.ts';
 
 type JsonLd = Record<string, unknown>;
 
-const university = {
+const university = (locale: Locale): JsonLd => ({
   '@type': 'CollegeOrUniversity',
-  name: site.university.name,
+  name: site.university.name[locale],
   alternateName: site.university.shortName,
   url: site.university.url,
-};
+});
 
 const organizationId = (origin: URL) => new URL('/#organization', origin).href;
 
-export const organization = (origin: URL, cities: string[]): JsonLd => ({
+export const organization = (origin: URL, locale: Locale, cities: string[]): JsonLd => ({
   '@type': 'Organization',
   '@id': organizationId(origin),
   name: site.name,
-  alternateName: [site.fullName, `${site.name} ${site.university.shortName}`],
+  alternateName: [site.fullName[locale], `${site.name} ${site.university.shortName}`],
   url: origin.href,
   logo: new URL('/logo.png', origin).href,
-  description: site.definition,
+  description: site.definition[locale],
   email: site.email,
   telephone: site.phone.link,
   areaServed: cities.map((name) => ({ '@type': 'City', name })),
@@ -33,16 +34,16 @@ export const organization = (origin: URL, cities: string[]): JsonLd => ({
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },
-  parentOrganization: university,
+  parentOrganization: university(locale),
   sameAs: [site.links.instagram, site.links.linkedin, site.links.github],
 });
 
-export const website = (origin: URL): JsonLd => ({
+export const website = (origin: URL, locale: Locale): JsonLd => ({
   '@type': 'WebSite',
   '@id': new URL('/#website', origin).href,
   name: site.name,
   url: origin.href,
-  inLanguage: site.locale,
+  inLanguage: HTML_LANG[locale],
   publisher: { '@id': organizationId(origin) },
 });
 
@@ -56,23 +57,27 @@ export const breadcrumbs = (origin: URL, trail: { name: string; path: string }[]
   })),
 });
 
-export const courseSchema = (origin: URL, description: string): JsonLd => ({
+export const courseSchema = (origin: URL, locale: Locale, description: string): JsonLd => ({
   '@type': 'Course',
-  name: texts.course.credential,
+  name: useTexts(locale).course.credential,
   description,
-  url: new URL(ROUTES.course, origin).href,
-  inLanguage: site.locale,
-  provider: university,
-  educationalCredentialAwarded: texts.course.credential,
+  url: new URL(ROUTES.course[locale], origin).href,
+  inLanguage: HTML_LANG[locale],
+  provider: university(locale),
+  educationalCredentialAwarded: useTexts(locale).course.credential,
   timeRequired: `PT${course.clockHours.total}H`,
 });
 
-export const campusSchema = (origin: URL, { id, data }: CollectionEntry<'campuses'>): JsonLd => ({
+export const campusSchema = (
+  origin: URL,
+  locale: Locale,
+  { id, data }: CollectionEntry<'campuses'>,
+): JsonLd => ({
   '@type': 'CollegeOrUniversity',
   name: `${site.university.shortName} ${data.number}, ${data.name}`,
-  url: new URL(campusPath(id), origin).href,
+  url: new URL(campusPath(id)[locale], origin).href,
   email: data.email,
-  parentOrganization: university,
+  parentOrganization: university(locale),
   address: {
     '@type': 'PostalAddress',
     streetAddress: data.address,
@@ -85,15 +90,18 @@ export const campusSchema = (origin: URL, { id, data }: CollectionEntry<'campuse
 
 export const newsSchema = (
   origin: URL,
+  locale: Locale,
   { id, data }: CollectionEntry<'news'>,
+  text: CollectionEntry<'newsTexts'>['data'],
   imageUrl: string,
 ): JsonLd => ({
   '@type': 'NewsArticle',
-  headline: data.title,
-  description: data.summary,
-  datePublished: data.date.toISOString(),
+  headline: text.title,
+  description: text.summary,
+  datePublished: data.published.toISOString(),
+  inLanguage: HTML_LANG[locale],
   image: [imageUrl],
-  url: new URL(newsPath(id), origin).href,
+  url: new URL(newsPath(id)[locale], origin).href,
   author: { '@id': organizationId(origin) },
   publisher: { '@id': organizationId(origin) },
   ...(data.source && { isBasedOn: data.source.url }),
@@ -101,12 +109,14 @@ export const newsSchema = (
 
 export const eventSchema = (
   origin: URL,
+  locale: Locale,
   { id, data }: CollectionEntry<'events'>,
+  text: CollectionEntry<'eventTexts'>['data'],
   imageUrl: string,
 ): JsonLd => ({
   '@type': 'Event',
-  name: data.title,
-  description: data.summary,
+  name: text.title,
+  description: text.summary,
   startDate: data.start.toISOString(),
   endDate: data.end.toISOString(),
   eventStatus: 'https://schema.org/EventScheduled',
@@ -123,7 +133,7 @@ export const eventSchema = (
     },
   },
   image: [imageUrl],
-  url: new URL(eventPath(id), origin).href,
+  url: new URL(eventPath(id)[locale], origin).href,
   organizer: data.organizers.map((name) =>
     name === site.name ? { '@id': organizationId(origin) } : { '@type': 'Organization', name },
   ),

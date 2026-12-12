@@ -1,8 +1,22 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
+import type { Locale } from '../i18n/locales.ts';
 import { site } from './data.ts';
+
+type TextCollection = 'newsTexts' | 'eventTexts' | 'campusTexts' | 'guideTexts' | 'pages';
 
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) =>
   a.data.order - b.data.order;
+
+/** The Markdown file of an item in one language. */
+export async function getText<C extends TextCollection>(
+  collection: C,
+  id: string,
+  locale: Locale,
+): Promise<CollectionEntry<C>> {
+  const text = (await getCollection(collection)).find((entry) => entry.id === `${id}/${locale}`);
+  if (!text) throw new Error(`Missing ${locale}.md for "${id}" in ${collection}`);
+  return text;
+}
 
 export const getCampuses = async () => (await getCollection('campuses')).sort(byOrder);
 export const getBoard = async () => (await getCollection('board')).sort(byOrder);
@@ -11,13 +25,11 @@ export const getPhotos = async () => (await getCollection('photos')).sort(byOrde
 export const getGuide = async () => (await getCollection('guide')).sort(byOrder);
 
 export const getFaculty = async () =>
-  (await getCollection('faculty')).sort((a, b) =>
-    a.data.name.localeCompare(b.data.name, site.locale),
-  );
+  (await getCollection('faculty')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'pt-BR'));
 
 export const getNews = async () =>
   (await getCollection('news', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
+    (a, b) => b.data.month.localeCompare(a.data.month) || a.id.localeCompare(b.id),
   );
 
 export const getEvents = async () =>

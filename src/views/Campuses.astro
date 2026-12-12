@@ -1,0 +1,55 @@
+---
+import RegionMap from '../components/RegionMap.astro';
+import Shift from '../components/Shift.astro';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { campusPath, ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { getCampuses } from '../lib/content.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const texts = useTexts(locale);
+const t = texts.campuses;
+const campuses = await getCampuses();
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.campuses}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: texts.nav.campuses, path: ROUTES.campuses[locale] }]}
+>
+  <div class="wrap grid items-center gap-x-12 gap-y-10 py-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[1fr_1.2fr]">
+    <div>
+      <h1 class="text-display">{t.title}</h1>
+      <p class="mt-5 text-xl text-soft">{t.lead}</p>
+      <ul class="mt-8">
+        {
+          campuses.map(({ id, data }) => (
+            <li class="relative flex items-center justify-between gap-6 border-t border-line py-4">
+              <div>
+                <h2 class="text-heading">
+                  <a href={campusPath(id)[locale]} class="after:absolute after:inset-0 hover:text-green">{data.name}</a>
+                </h2>
+                <p class="text-[0.9375rem] text-soft">
+                  {data.headquarters ? t.headquarters : data.number}
+                </p>
+              </div>
+              {data.admission && (
+                <p class="flex items-center gap-2">
+                  <Shift locale={locale} shift={data.admission.shift} />
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="mx-auto w-full max-w-[46rem] pr-19 sm:pr-22"><RegionMap locale={locale} /></div>
+  </div>
+</Base>

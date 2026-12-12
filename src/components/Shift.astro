@@ -1,15 +1,17 @@
 ---
 import { Sun, Sunset } from '@lucide/astro';
-import { texts } from '../i18n/index.ts';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
 import type { SHIFTS } from '../lib/catalog.ts';
 
 interface Props {
+  locale: Locale;
   shift: (typeof SHIFTS)[number];
 }
 
-const { shift } = Astro.props;
+const { locale, shift } = Astro.props;
 const Drawing = shift === 'morning' ? Sun : Sunset;
 ---
 
 <Drawing size={22} class="text-green" aria-hidden="true" />
-{texts.campuses.shifts[shift]}
+{useTexts(locale).campuses.shifts[shift]}
