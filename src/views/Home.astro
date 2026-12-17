@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { Clock, GraduationCap, Layers, Target } from '@lucide/astro';
 import ActionCard from '../components/ActionCard.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import HashLinkRedirect from '../components/HashLinkRedirect.astro';
 import NewsCard from '../components/NewsCard.astro';
 import RegionMap from '../components/RegionMap.astro';
@@ -67,7 +68,7 @@ const answers = [
       <h1 class="text-hero max-w-[8ch]">{t.title}</h1>
       <p class="mt-7 max-w-[36ch] text-xl text-soft">{t.lead}</p>
       <div class="mt-9 flex flex-wrap gap-3">
-        <a href={site.links.instagram} class="button button-main">{texts.nav.contact}</a>
+        <ExternalLink href={site.links.instagram} locale={locale} class="button button-main">{texts.nav.contact}</ExternalLink>
         <a href={ROUTES.guide[locale]} class="button">{t.guide}</a>
       </div>
     </div>
@@ -131,13 +132,14 @@ const answers = [
         resources.flatMap(({ items }, group) =>
           items.map(({ name, url, icon }) => (
             <li>
-              <a
+              <ExternalLink
                 href={url}
+                locale={locale}
                 class="panel flex h-full items-center gap-4 p-4 font-display leading-snug font-semibold hover:bg-indigo lg:flex-col lg:items-start lg:justify-between lg:gap-8 lg:p-5"
               >
                 <ResourceIcon name={icon} group={group} />
                 {name[locale]}
-              </a>
+              </ExternalLink>
             </li>
           )),
         )
@@ -152,7 +154,7 @@ const answers = [
         {
           partners.map(({ data }) => (
             <li class="w-[calc(50%-0.5rem)] sm:w-36 lg:flex-1">
-              <a href={data.url} class="group block text-center">
+              <ExternalLink href={data.url} locale={locale} class="group block text-center">
                 <Image
                   src={data.logo}
                   alt=""
@@ -161,7 +163,7 @@ const answers = [
                   class="mx-auto aspect-square w-full max-w-36 rounded-(--radius-panel) object-cover"
                 />
                 <span class="mt-3 block font-display leading-snug font-semibold group-hover:underline">{data.name}</span>
-              </a>
+              </ExternalLink>
             </li>
           ))
         }
@@ -195,7 +197,7 @@ const answers = [
         <span class="text-title block font-display font-[650]">{t.joinTitle}</span>
         <span class="text-soft">{t.joinText}</span>
       </p>
-      <a href={site.links.instagram} class="button button-main">{texts.nav.contact}</a>
+      <ExternalLink href={site.links.instagram} locale={locale} class="button button-main">{texts.nav.contact}</ExternalLink>
     </div>
   </section>
   {locale === 'pt' && <HashLinkRedirect />}

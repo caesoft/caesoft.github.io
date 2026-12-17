@@ -4,6 +4,8 @@ import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { ROUTES, RSS } from '../i18n/routes.ts';
 import { site } from '../lib/data.ts';
+import { isExternalUrl } from '../lib/external-links.ts';
+import ExternalLink from './ExternalLink.astro';
 
 interface Props {
   locale: Locale;
@@ -63,9 +65,19 @@ const groups = [
             <ul class="text-[0.9375rem]">
               {items.map(([label, href]) => (
                 <li>
-                  <a href={href} class="inline-block py-1 text-soft hover:text-ice hover:underline">
-                    {label}
-                  </a>
+                  {isExternalUrl(href, site.url) ? (
+                    <ExternalLink
+                      href={href}
+                      locale={locale}
+                      class="inline-block py-1 text-soft hover:text-ice hover:underline"
+                    >
+                      {label}
+                    </ExternalLink>
+                  ) : (
+                    <a href={href} class="inline-block py-1 text-soft hover:text-ice hover:underline">
+                      {label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -83,7 +95,7 @@ const groups = [
           site.credits.map(({ name, url }, index) => (
             <>
               {index > 0 && ', '}
-              <a href={url} class="underline hover:text-ice">{name}</a>
+              <ExternalLink href={url} locale={locale} class="underline hover:text-ice">{name}</ExternalLink>
             </>
           ))
         }. {footer.license}

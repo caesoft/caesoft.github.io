@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { GraduationCap, Handshake, Megaphone, Users, UsersRound } from '@lucide/astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
@@ -44,7 +45,7 @@ const partners = await getPartners();
               <Image src={data.logo} alt="" width={480} height={480} class="size-32 shrink-0 object-cover sm:aspect-square sm:size-auto sm:w-full" />
               <div class="p-4 sm:p-5">
                 <h2 class="text-heading">
-                  <a href={data.url} class="after:absolute after:inset-0">{data.name}</a>
+                  <ExternalLink href={data.url} locale={locale} class="after:absolute after:inset-0">{data.name}</ExternalLink>
                 </h2>
                 <p class="mt-1 flex items-center gap-2 text-[0.9375rem] text-green">
                   <Drawing size={20} aria-hidden="true" />

@@ -2,6 +2,7 @@
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { course } from '../lib/data.ts';
+import ExternalLink from './ExternalLink.astro';
 
 interface Props {
   locale: Locale;
@@ -15,5 +16,5 @@ const scope = props.scope ?? fill(t.scope, { year: course.appliesFrom });
 ---
 
 <p class="mt-6 text-sm text-soft">
-  {t.label} <a href={course.source.url} class="link">{course.source.name}</a>, {pages}. {scope}
+  {t.label} <ExternalLink href={course.source.url} locale={locale} class="link">{course.source.name}</ExternalLink>, {pages}. {scope}
 </p>

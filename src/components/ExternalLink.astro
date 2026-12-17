@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { EXTERNAL_LINK_REL } from '../lib/external-links.ts';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href' | 'target' | 'rel'> {
+  href: string;
+  locale: Locale;
+}
+
+const { href, locale, 'aria-label': ariaLabel, ...attrs } = Astro.props;
+const newTab = useTexts(locale).nav.newTab;
+const computedAriaLabel = ariaLabel ? `${ariaLabel} (${newTab})` : undefined;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel={EXTERNAL_LINK_REL}
+  aria-label={computedAriaLabel}
+  {...attrs}
+><slot />{!computedAriaLabel && <span class="sr-only"> ({newTab})</span>}</a>

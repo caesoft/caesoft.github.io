@@ -1,6 +1,7 @@
 ---
 import { Presentation } from '@lucide/astro';
 import CourseNav from '../components/CourseNav.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
@@ -44,16 +45,21 @@ const doctors = faculty.filter(({ data }) => data.degree === 'doctorate').length
               <p class="text-[0.9375rem] text-soft">{t.degrees[data.degree]}</p>
             </div>
             {data.lattes && (
-              <a href={data.lattes} class="link shrink-0 py-1" aria-label={fill(t.lattesOf, { name: data.name })}>
+              <ExternalLink
+                href={data.lattes}
+                locale={locale}
+                class="link shrink-0 py-1"
+                aria-label={fill(t.lattesOf, { name: data.name })}
+              >
                 {t.lattes}
-              </a>
+              </ExternalLink>
             )}
           </li>
         ))
       }
     </ul>
     <p class="mt-8 text-sm text-soft">
-      {t.source} <a href={course.facultySource.url} class="link">{course.facultySource.name}</a>, {t.checked}
+      {t.source} <ExternalLink href={course.facultySource.url} locale={locale} class="link">{course.facultySource.name}</ExternalLink>, {t.checked}
     </p>
   </div>
 </Base>
