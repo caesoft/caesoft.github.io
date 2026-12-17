@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { type CollectionEntry, render } from 'astro:content';
 import { CalendarDays, MapPin, UsersRound } from '@lucide/astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
@@ -71,7 +72,7 @@ const facts = [
           ))
         }
       </dl>
-      {url && <a href={url} class="button mt-6">{t.page}</a>}
+      {url && <ExternalLink href={url} locale={locale} class="button mt-6">{t.page}</ExternalLink>}
     </div>
   </div>
 </Base>

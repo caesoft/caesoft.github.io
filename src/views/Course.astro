@@ -14,6 +14,7 @@ import {
 } from '@lucide/astro';
 import Brace from '../components/Brace.astro';
 import CourseNav from '../components/CourseNav.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Shift from '../components/Shift.astro';
 import SourceNote from '../components/SourceNote.astro';
@@ -132,7 +133,7 @@ const steps = [
         }
       </ol>
       <p class="mt-8 max-w-[60ch] text-soft">
-        {t.admissionText} <a href={admission.site} class="link">{t.admissionSite}</a>.
+        {t.admissionText} <ExternalLink href={admission.site} locale={locale} class="link">{t.admissionSite}</ExternalLink>.
       </p>
 
       <h3 class="text-heading mt-12">{fill(t.seatsTitle, { year: admission.year })}</h3>
@@ -161,7 +162,7 @@ const steps = [
         }
       </ul>
       <p class="mt-6 text-sm text-soft">
-        {texts.source.label} <a href={admission.source.url} class="link">{admission.source.name}</a>. {
+        {texts.source.label} <ExternalLink href={admission.source.url} locale={locale} class="link">{admission.source.name}</ExternalLink>. {
           fill(t.admissionSource, { date: formatDate(admission.registrationClosedOn, locale) })
         }
       </p>

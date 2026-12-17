@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { Compass } from '@lucide/astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import GradeScale from '../components/GradeScale.astro';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
@@ -146,9 +147,9 @@ const longest = Math.max(...requirements.map(({ hours }) => hours));
                 </table>
                 <p class="mt-6 text-sm text-soft">
                   {t.activitiesNote}{' '}
-                  <a href={previousCurriculum.source.url} class="link">
+                  <ExternalLink href={previousCurriculum.source.url} locale={locale} class="link">
                     {previousCurriculum.source.name}
-                  </a>
+                  </ExternalLink>
                   . {t.activitiesCheck}
                 </p>
               </div>

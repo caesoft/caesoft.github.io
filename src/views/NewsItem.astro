@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { type CollectionEntry, getEntry, render } from 'astro:content';
+import ExternalLink from '../components/ExternalLink.astro';
 import Icon from '../components/Icon.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
@@ -85,7 +86,7 @@ const image = new URL(cover?.src.src ?? ogImagePath(path), origin).href;
       {
         source && (
           <p class="mt-10 text-sm text-soft">
-            {texts.news.source} <a href={source.url} class="link">{source.name}</a>.
+            {texts.news.source} <ExternalLink href={source.url} locale={locale} class="link">{source.name}</ExternalLink>.
           </p>
         )
       }

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { UsersRound } from '@lucide/astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { fill, useTexts } from '../i18n/index.ts';
 import type { Locale } from '../i18n/locales.ts';
@@ -47,9 +48,14 @@ const board = await getBoard();
           <p class="text-green">{data.role[locale]}</p>
           <p class="mt-2 text-[0.9375rem] text-soft">{data.description[locale]}</p>
           {data.linkedin && (
-            <a href={data.linkedin} class="link mt-2 inline-block py-1" aria-label={fill(t.linkedinOf, { name: data.name })}>
+            <ExternalLink
+              href={data.linkedin}
+              locale={locale}
+              class="link mt-2 inline-block py-1"
+              aria-label={fill(t.linkedinOf, { name: data.name })}
+            >
               LinkedIn
-            </a>
+            </ExternalLink>
           )}
         </li>
       ))

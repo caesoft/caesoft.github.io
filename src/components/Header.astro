@@ -5,6 +5,7 @@ import { useTexts } from '../i18n/index.ts';
 import { HTML_LANG, type Locale } from '../i18n/locales.ts';
 import { type LocalizedPath, ROUTES, type RouteKey } from '../i18n/routes.ts';
 import { site } from '../lib/data.ts';
+import ExternalLink from './ExternalLink.astro';
 
 interface Props {
   locale: Locale;
@@ -58,7 +59,7 @@ const switchLink = {
       <a {...switchLink} class="flex items-center gap-2 border-l border-line py-2 pl-6 hover:text-green">
         <Languages size={20} aria-hidden="true" />{t.switch}
       </a>
-      <a href={site.links.instagram} class="button button-main">{t.contact}</a>
+      <ExternalLink href={site.links.instagram} locale={locale} class="button button-main">{t.contact}</ExternalLink>
     </nav>
 
     <div class="flex items-center gap-1 sm:gap-3 xl:hidden">
@@ -90,7 +91,7 @@ const switchLink = {
         ))
       }
       <li class="pt-5">
-        <a href={site.links.instagram} class="button button-main w-full">{t.contact}</a>
+        <ExternalLink href={site.links.instagram} locale={locale} class="button button-main w-full">{t.contact}</ExternalLink>
       </li>
     </ul>
   </nav>

@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { useTexts } from '../../src/i18n/index.ts';
+import { isExternalUrl } from '../../src/lib/external-links.ts';
 import { HASH_LINKS } from '../../src/lib/hash-links.ts';
 import { DIST, isServed, ORIGIN, pages, redirects } from './pages.ts';
 
@@ -60,6 +62,28 @@ describe.each(each)('%s', (path, root) => {
       .map((url) => url.split('#') as [string, string]);
     expect(references.filter((url) => !isServed(url))).toEqual([]);
     expect(anchors.filter(([page, id]) => !pageAt(page).getElementById(id))).toEqual([]);
+  });
+
+  it('opens external links in a new tab with safety attributes and a screen-reader notice', () => {
+    const locale = path === '/en' || path.startsWith('/en/') ? 'en' : 'pt';
+    const newTab = useTexts(locale).nav.newTab;
+    for (const link of root.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href') ?? '';
+      if (isExternalUrl(href, ORIGIN)) {
+        expect(link.getAttribute('target')).toBe('_blank');
+        const rel = (link.getAttribute('rel') ?? '').split(/\s+/);
+        expect(rel).toContain('noopener');
+        expect(rel).toContain('noreferrer');
+        const ariaLabel = link.getAttribute('aria-label') ?? '';
+        const srOnlyText = link
+          .querySelectorAll('.sr-only')
+          .map((el) => el.text)
+          .join(' ');
+        expect(ariaLabel.includes(newTab) || srOnlyText.includes(newTab)).toBe(true);
+      } else {
+        expect(link.getAttribute('target')).not.toBe('_blank');
+      }
+    }
   });
 
   it('describes the organization in structured data', () => {
