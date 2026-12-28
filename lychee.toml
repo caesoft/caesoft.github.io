@@ -8,6 +8,7 @@ exclude = [
   '^https://www\.instagram\.com',
   '^https://www\.google\.com/maps',
   '^https://lattes\.cnpq\.br',
+  '^https://www\.periodicos\.capes\.gov\.br',
 ]
 timeout = 30
 max_retries = 3
